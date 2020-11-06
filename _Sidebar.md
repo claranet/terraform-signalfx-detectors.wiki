@@ -1,9 +1,11 @@
 ## Menu
 
-* [Wiki home](https://github.com/claranet/terraform-signalfx-detectors/wiki)
+* [Wiki home](Home)
 
 ## User
 
 ## Developper
 
-[![Claranet](https://i.ibb.co/6NvwfX2/CLARANET-LOGO-CLOUD.png)](https://www.claranet.fr/)
+[[[claranet-logo.png|alt="Claranet Cloud Logo"|width=170px]]](https://www.claranet.fr/)
+
+[![Claranet](claranet-logo.png)](https://www.claranet.fr/)
