@@ -1,9 +1,11 @@
-## Menu
+### Menu
 
 * [Wiki home](Home)
 
-## User
+### User
 
-## Developper
+### Developper
+
+* [Templating](Templating)
 
 [[[claranet-logo.png|alt="Claranet Cloud Logo"|width=170px]]](https://www.claranet.fr/)
