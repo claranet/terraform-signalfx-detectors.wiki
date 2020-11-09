@@ -1,23 +1,3 @@
-## Workflow
-
-### General
-
-* to propose change, simply submit a pull request (no issue required).
-* if you are not sure, create it as draft this will allow code owners 
-to help you.
-* to ask for changes or for larger feature please open an issue to 
-discuss.
-* there are several issue templates available for common needs, please 
-select it appropriately.
-
-## Detectors
-
-* to update existing detectors do the change directly in code.
-* to add new detectors in existing modules use [the jinja 
-generator](./scripts/templates/README.md).
-* to add new module use [the gen_module.sh 
-script](./scripts/gen_module.sh).
-
 ## Scope
 
 The generic purpose goal of detectors in this repository will always 
@@ -55,42 +35,8 @@ be favored compared to a better or more accurate approach which will
 only work in few situations.
 
 This is also why we always recommend to create his own detectors, 
-specifc to his use case, data sources and situations. They will be 
+specific to his use case, data sources and situations. They will be 
 a good complement to get a global monitoring coverage.
-
-## Criteria
-
-Modules should be as much "plug and play" as possible, that means:
-
-* be easy to configure and deploy
-* works in most of the situations
-* do not generate undersirable and predictable false alerts
-* how to collect the metrics used in detectors should be 
-provided, documented and available.
-* should limit dependencies complexity as using too many or 
-too different sources of metrics.
-
-In short, the implementation could be complex but the usage must 
-remain simple and useful for the community.
-
-Sadly, full ready detectors which work everywhere by default is 
-almost never possible. This is why templating tips and rules have 
-been defined to help to customize their behavior at deployment 
-to meet these criterias.
-
-## Templating tips and rules
-
-Terraform is rich of capabilities and allow to provide flexibility 
-in configuration at deployment level.
-
-A generic implementation customizable from user inputs with a 
-good thinked structure and rich documentation could help to cover 
-different specific situations and make it more generic.
-
-Here are some templating rules and tips used to achieve this goal.
-Some are required and others optional, more information 
-in [the wiki](https://github.com/claranet/terraform-signalfx-detectors/wiki) 
-for more details.
 
 ### Modules structure
 
