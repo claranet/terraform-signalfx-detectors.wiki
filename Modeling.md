@@ -1,4 +1,6 @@
-## Scope
+## Goal
+
+### Scope
 
 The generic purpose goal of detectors in this repository will always 
 limit the scope and the capabilities of these modules and also the 
@@ -11,7 +13,7 @@ It is a good start for a new project, to detect known anomalies and
 usual problems, in common situations. Each module is focused on 
 monitor one target from its own internal view.
 
-## Example
+### Example
 
 The metric collection is good to understand this:
 
@@ -26,7 +28,7 @@ For example, correlate a simple CPU usage of an host (fully generic)
 with the latency of his own application (collected by a custom metric or apm metric): the detector is simple, easy to deploy but requirements 
 cannot be generic by design.
 
-## Limits
+### Limits
 
 Given that this scope and because we want to preserve homogeneity 
 and maintainability every propositions could not be accepted. Also, 
@@ -38,7 +40,9 @@ This is also why we always recommend to create his own detectors,
 specific to his use case, data sources and situations. They will be 
 a good complement to get a global monitoring coverage.
 
-### Modules structure
+## Modules structure
+
+### Cutout
 
 Split your detectors into as much different modules as it could 
 exist different predictable situations.
@@ -58,6 +62,16 @@ Every other `kubernetes` modules depend on the situation like
 cloudsql instances) and engine specific module (for MySQL, 
 PostgreSQL) and `failover` because it will raise false alert if 
 deployed on master.
+
+### Common files
+
+TODO (variables, versions, modules
+
+### Specifc files
+
+TODO
+
+## Detectors templating
 
 ### Variables
 
@@ -81,6 +95,7 @@ It is possible to use multiple times the same module with different
 filters for different configuration (thresholds, ...)
 * `*_threshold[_severity]` obviously give ability to change thresholds.
 * `*_disabled[_severity]` make it possible to disable alerting rule(s).
+
 
 ### Default values
 
