@@ -1,6 +1,4 @@
-## Modules structure
-
-### Cutout
+## Cutout
 
 Split your detectors into as much different modules as it could 
 exist different predictable situations.
