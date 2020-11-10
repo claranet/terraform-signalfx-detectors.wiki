@@ -1,3 +1,5 @@
+* module splitted to meet different scenarios, import each fragment depending on your need
+
 * tagging convention
   - monitoring config should be as generic as possible and rely on metadata from sources
   - every module implement a default tagging convention (in general from user inputs)
