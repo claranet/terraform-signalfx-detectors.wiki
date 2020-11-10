@@ -1,19 +1,3 @@
-untitled:Untitled-1
-doc usage:
-
-* common (terraform, module)
-  - one module per source: import each fragment depending on situation and constraints
-  - one heartbeat per module: healthcheck of a service
-  - variables (redirect to templating ?)
-    + not for required vars (notifications, environment)
-
-* module
-  - variables
-  - readme
-  - tagging convention
-  - how to collect
-  - sample config to adapt depending of situation (i.e. discovery rule)
-
 * tagging convention
   - monitoring config should be as generic as possible and rely on metadata from sources
   - every module implement a default tagging convention (in general from user inputs)
