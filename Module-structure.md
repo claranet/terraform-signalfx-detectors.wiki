@@ -1,3 +1,16 @@
+* common (terraform, module)
+  - one module per source: import each fragment depending on situation and constraints
+  - one heartbeat per module: healthcheck of a service
+  - variables (redirect to templating ?)
+    + not for required vars (notifications, environment)
+
+* module
+  - variables
+  - readme
+  - tagging convention
+  - how to collect
+  - sample config to adapt depending of situation (i.e. discovery rule)
+
 ## Cutout
 
 Split your detectors into as much different modules as it could 
