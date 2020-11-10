@@ -1,4 +1,3 @@
-
 Here are templating tips and rules used to create detectors modules. 
 Each rule will have, at least, one corresponding variable which 
 should follow the right naming convention.
@@ -7,40 +6,6 @@ explicitly set), its attaching templating rule could be optional or
 mandatory.
 If mandatory, the variable should be defined and available even if 
 empty and not used by default.
-
-
-## Modules structure
-
-### Cutout
-
-Split your detectors into as much different modules as it could 
-exist different predictable situations.
-
-Having big modules with lot of detectors is not a problem itself 
-but it increase the risk to not meet requirements.
-Proposing atomic module will allow users to pick up only what they 
-want without to disable some detectors.
-
-Some examples:
-* there is a `common` kubernetes module which should work in any 
-cases. The `volume` detectors should be useful for everybody but 
-has its own module while it requires additional agent configuration.
-Every other `kubernetes` modules depend on the situation like
-`ingress-nginx` useful only if Nginx Ingress Controller is used.
-* GCP `cloud-sql` module is broken down into `common` (for all 
-cloudsql instances) and engine specific module (for MySQL, 
-PostgreSQL) and `failover` because it will raise false alert if 
-deployed on master.
-
-### Common files
-
-TODO (variables, versions, modules
-
-### Specifc files
-
-TODO
-
-## Detectors templating
 
 ### Variables
 
