@@ -117,64 +117,57 @@ directly into the code in addition to this mandatory one.
 
 SignalFx does not aggregate by default so detectors evaluate every single active MTS 
 matching a "signal". This is very convenient in general and allow to apply a detector 
-to all reporting resources (depending of the filtering).
+to all reporting resources (depending of the filtering) without ot know the available 
+metadata in advance.
 
-You must use `*_aggregation_function` variables in signalflow programm to let the user 
-change it if desired because available dimensions could depend on multiple factors 
-(like `extraDimensions`, `disableHostDimensions`) so user should be able to configure it.
+You must use the [aggregation_function](Variables#aggregation_function) 
+[variable](#Variables) in the signalflow program to let the user change it if desired 
+because available dimensions could depend on multiple factors (like `extraDimensions` 
+or `disableHostDimensions` parameters or the environment itself) so user should be able 
+to configure it.
 
-When possible leave an empty value by default to works in every scenarios.
-But if your detector needs to work at higher level you will need to define a value.
-It is highly depends on the granularity of each metric and its corresponding source.
+When possible leave an empty value by default to works as many scenarios as possible.
+But if your detector needs to work at higher level you will have to define a value.
+It highly depends on the granularity of each metric and its corresponding source.
 
 For example, you can have a metric serving multiple MTS for each member of a cluster.
-But you could want to apply a rule on the entire cluster "above" each member because 
+But you could want to apply a detector on the entire cluster "above" each member because 
 the aggregated stat makes more sens for alerting purpose.
 
-In this case, choose dimensions generally available only to work in most of the cases.
-This could be a dimension provided by the source of metrics itself.
-But avoid dimensions specific to an environment or a configuration or you will need to 
-explain why and how in the readme.
+In this case, choose only dimensions available everywhere to work in most of the cases.
+This could be a dimension provided by the source of metrics itself (i.e. the agent monitor) 
+or reserved dimensions globally available like `host`.
+
+But avoid to use any dimensions specific to an environment or a configuration or you will have 
+to explain why and how in the corresponding readme.
 
 For example, we will not use `container_id` dimension which works only in containerized 
 environment except if the module is dedicated to this kind of environment.
 
 ## Transformation
 
-You must use `*_transformation_function` variables in signalflow programm even if you do 
-not define on by default. This could help the user to adapt sensitivity of alerting rules 
-depending on the situation.
+You must use the [transformation_function](Variables#transformation_function) 
+[variable](#Variables) in the signalflow program even if you do not define a value by default. 
+This could help the user to adapt sensitivity of alerting rules depending on the situation.
 
 That said, it is in general recommended to set default aggregation because we do not want 
-to raise alert too soon as soon as conditions are meet. Transform all datapoints on a 
-timeframe to one value gives a more reliable way to define rules.
+to raise alert as soon as conditions are meet. Transform all datapoints on a longer timeframe 
+to one value gives a more reliable way to define rules.
 
 For example, you can use 
 [percentile](https://dev.splunk.com/observability/docs/signalflow/methods/percentile_stream_method/) 
 method to `90` for a latency to ignore few high MTS.
 
-## Severity
+## Notifications
 
-You must use `*_notifications` variables 
+You must use [notifications](Variables#notifications) [variable](#Variables) to define the [rule 
+notifications](https://registry.terraform.io/providers/splunk-terraform/signalfx/latest/docs/resources/detector#notifications).
+
+It allows the user to bind different alerts recipients list depending on each possible severity.
+See the recommended [Notifications binding](Notifications-binding) to follow best practices.
 
 Playing with [severities](https://docs.signalfx.com/en/latest/detect-alert/set-up-detectors.html#severity) 
 will help to judge the criticality, the purpose and the scope of an alert. 
-
-Here are the binding to follow by convention for every modules:
-
-1. `Critical` for high priority alert waking up on call agent 24/7. Notification is sent to 
-alerting tool like Pagerduty. Often related to availability or saturation of a resource.
-2. `Major` is similar to `Critical` but for incident which could wait to be resolved during 
-business hours. Also sent to alerting tool but with lower priority to alert avoid notification 
-during graceful period (i.e. the night).
-3. `Minor` will also generate notification but not disruptive this time like Slack or email. 
-The alert should and will be treated when agent is available. Often related to performance 
-degradation or proactive alerts.
-4. `Warning` should not notify at all but log the alert in a low priority aggregator like a 
-dashboard for proactive treatment or to help providing troubleshooting inputs in case of 
-more important problem.
-5. `Info` must not notify at all. Often used for debugging purpose or to notice not incident 
-events.
 
 ## No data
 
