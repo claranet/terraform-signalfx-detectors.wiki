@@ -120,7 +120,8 @@ __scopes__: `detector`
 
 }
 
-variable "at_least_percentage" {
+## `at_least_percentage`
+
 __description__: Percentage of lasting that conditions must be true before raising alert (>= 0.0 and <= 1.0)
 
 __type__: `number`
