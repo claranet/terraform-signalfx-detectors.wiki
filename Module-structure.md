@@ -100,10 +100,28 @@ local `./local.tf` file.
 For example, the `usage` module defines a local for `aggregation_function` which make 
 the module usable for parent or child org thanks to the `is_parent` flag variable.
 
+#### Outputs
+
+Each module provides an output of every entire detectors resources defined inside.
+This is a list of Terraform 
+[outputs](https://www.terraform.io/docs/configuration/outputs.html) defined in 
+the `./outputs.tf` file which must be generated.
+
 #### Documentation
 
-auto generated readme + config
-how to collect (only agent) + sample config depending of situation (i.e. discovery rule)
+Every modules should have its own documentation to let the user know how to use it 
+and especially any specificities compared to other modules.
+
+The local `README.md` file is generated thanks to Jinja Generator and its corresponding 
+configuration file `readme.yaml`.
+
+It should contains:
+- a short how to use
+- a list of available detectors
+- the source of metrics it depends to (like theintegration)
+- a sample configuration example for collection if applicable (like an agent monitor)
+- Free notes on useful information about detectors behaviors or recommendations for 
+configuration (like discovery rules in containerized environment).
 
 #### Modules
 
