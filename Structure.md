@@ -52,7 +52,7 @@ Detectors must follow our [Templating](Templating) model which is based on all t
 
 ### Variables
 
-Variables allow user to adapt the configuration of detectors to suit their own 
+[Variables](Variables) allow user to adapt the configuration of detectors to suit their own 
 requirements and needs. They are all [Terraform 
 variables](https://www.terraform.io/docs/configuration/variables.html).
 
