@@ -286,3 +286,5 @@ each metric. For example, postgresql monitor collect set of metrics for each
 database. In general, we do not want to be alerted when a database is dropped but only 
 when the server does not respond anymore.
 
+In this case, the only possibility is to set aggregation to "above" dimensions 
+do not use the too "low"/granular dimension.
