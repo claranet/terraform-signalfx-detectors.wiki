@@ -22,7 +22,66 @@ define their own adapted to his use case.
 disable it by default to avoid to many false alerts and let advanced users to configure it 
 even so.
 
-### Filtering
+## Thresholds
+
+This is probably the most obvious templating mechanism to explain. This is a basic need for 
+the user to be able to adapt the thresholds of their detectors alerts rules.
+
+You must set the threshold in signalflow programm from the terraform variables 
+`[id]_threshold_[severity]` where `id` is identifies the detector and `severity` its rule 
+using its corresponding threshold.
+
+Indeed, each detector should do one check but it could have different rules for this check 
+operating at different severity. For example, `Critical` for `CPU>90%` and `Major` for 
+`CPU>90% and CPU<90%`.
+
+Each desired severity must have its rule and each rule must have its threshold.
+That said, you can create detector with only one rule or not dependent rules.
+
+## Rules dependency
+
+Think to dependency rules for a detector with multiple rules. This will avoid to trigger 
+multiple alerts for the same problem. In the previous example, we do not raise `Critical` 
+AND `Major` alerts when `CPU>90%`.
+
+## Disabling
+
+The `disabled`, `[id]_disabled` and `[id]_disabled_[severity]` make it possible to disable 
+alerting rules respectively for the entire module, per detector or per detector and rule basis.
+
+It is very similar to thresholds but has their higher level variables for bulk configuration.
+
+## Naming
+
+The alert subject and body are determined from different information:
+- the `environment` variable value
+- the [severity](https://registry.terraform.io/providers/splunk-terraform/signalfx/latest/docs/resources/detector#severity) 
+choose for the rule
+- the defined threshold for this severity rule.
+- the [name](https://registry.terraform.io/providers/splunk-terraform/signalfx/latest/docs/resources/detector#name) 
+argument must be `format("%s %s", local.detector_name_prefix, "[summary]")` where `summary` is a short description 
+of the check done, what it monitors like `Memory usage`.
+- the [rule 
+description](https://registry.terraform.io/providers/splunk-terraform/signalfx/latest/docs/resources/detector#description) 
+argument must describe the condition break like `is too high`. In general, we try to append 
+the threshold value for more context like `is too high > ${var.[id]_threshold_[severity]}`.
+
+### Example
+
+Suppose following values:
+- `id` of the detector is `memory`
+- `environment = "Testing"`
+- `severity = "Critical"`
+- `threshold = 90`
+- `name = format("%s %s", local.detector_name_prefix, "Memory usage")`
+- `rule.description = "is too high > ${var.memory_threshold_critical}"`
+
+The resulted full alert name will be : 
+> [Critical][Testing] Memory usage limit is too high > 90% (98.00336592970523) on {host=myhost}
+
+The end will depend on the dimensions available on metrics used in signals.
+
+## Filtering
 
 The variables `filter_custom_includes` and `filter_custom_excludes` allow to change the 
 filtering behavior on every detectors of the module. 
@@ -72,7 +131,7 @@ explain why and how in the readme.
 For example, we will not use `container_id` dimension which works only in containerized 
 environment except if the module is dedicated to this kind of environment.
 
-### Transformation
+## Transformation
 
 You must use `*_transformation_function` variables in signalflow programm even if you do 
 not define on by default. This could help the user to adapt sensitivity of alerting rules 
@@ -86,7 +145,7 @@ For example, you can use
 [percentile](https://dev.splunk.com/observability/docs/signalflow/methods/percentile_stream_method/) 
 method to `90` for a latency to ignore few high MTS.
 
-### Severity
+## Severity
 
 Playing with [severities](https://docs.signalfx.com/en/latest/detect-alert/set-up-detectors.html#severity) 
 will help to judge the criticity, the purpose and the scope of an alert. 
@@ -110,7 +169,7 @@ events.
 __Note__: the `[*_]notifications` variables is a map/object which bind each severity on its 
 own list of recipients.
 
-### No data
+## No data
 
 Think to no data and handle it. Indeed, often we create detectors on real situations. It is 
 good, but it is also important to think at how they behave in no or few, irregular data 
@@ -136,10 +195,3 @@ seem not relevant.
 To avoid this kind of undesired behavior we encourage to use [extrapolation 
 policy](https://docs.signalfx.com/en/latest/charts/chart-builder.html#extrapolation-policy-and-max-extrapolations-missing-datapoints) 
 or [fill](https://developers.signalfx.com/signalflow_analytics/methods/fill_stream_method.html) signalflow method.
-
-
----------------------------
-
-
-* `*_threshold[_severity]` obviously give ability to change thresholds.
-* `*_disabled[_severity]` make it possible to disable alerting rule(s).
