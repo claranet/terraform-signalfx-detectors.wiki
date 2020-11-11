@@ -48,7 +48,7 @@ and
 capabilities to make the detectors customizable thanks to inputs variables from the user 
 (or their default value when not defined by the user).
 
-Detectors must use our templating model (wiki) which is based on all these notions.
+Detectors must follow our [Templating](#Templating) model which is based on all these notions.
 
 ### Variables
 
