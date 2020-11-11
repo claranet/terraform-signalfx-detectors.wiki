@@ -1,21 +1,25 @@
 ### Content
 
-* module
-  - variables
-  - readme
-  - tagging convention
-  - how to collect
-  - sample config to adapt depending of situation (i.e. discovery rule)
+#### Detectors
 
+#### Variables
 
-### Common files
+common variables and specific ones
 
-TODO (variables, versions, modules
+#### Locals
 
-### Specifc files
+#### Documentation
 
-TODO
+auto generated readme + config
+how to collect (only agent) + sample config depending of situation (i.e. discovery rule)
 
+#### Modules
+
+tagging convention / default filtering
+
+#### Version
+
+terraform requirements
 
 ### Source
 
