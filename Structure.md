@@ -63,15 +63,16 @@ By convention, their name use underscore `_` as separator when applicable.
 There are global variables common to every modules and make the experience repeatable 
 and homogeneous through multiple deployments.
 
-There a defined in a local `./common-variables.tf` file which is a symlink to the 
+They are defined in the local `./common-variables.tf` file which is a symlink to the 
 `/common/variables.tf` file.
 
 These variables impact the entire module changing every detectors inside.
 
-This is the case of `notifications` or `environment` variables which are, in general, 
+This is the case of [notifications](Variables#notifications) or 
+[environment](Variables#environment) variables which are, in general, 
 the only required variables to use a module. They define very opinionated way to 
-configure SignalFx detectors spitting deployment per environment and defining 
-notifications recipients per severity basis.
+configure SignalFx detectors [spitting deployment per environment](Tagging-convention) 
+and [defining notifications recipients per severity basis](Notifications-binding).
 
 #### Common per detector
 
