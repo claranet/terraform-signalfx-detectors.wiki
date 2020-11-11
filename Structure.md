@@ -76,19 +76,22 @@ and [defining notifications recipients per severity basis](Notifications-binding
 
 #### Common per detector
 
-They are also variables common to every modules but with a scope limited to one 
-detector inside its module.
-
-There a defined in a local `./variables.tf` file in the module.
+There are also variables common to every modules but with a scope limited to one 
+detector inside its module (or one if its rule). They are defined in a local 
+`./variables.tf` file in the module.
 
 The name of these variables is always prefixed by the detector `id` which is a "short and 
-canonical name" of the detector.
+canonical name" of the detector and optionally suffixed by `severity` when apply to 
+specific rule of the detector.
 
-Some variables like `[id]_aggregation_function` or `[id]_transformation_function` are 
-obviously useful only per detector.
+Some variables like [aggregation_function](Variables#aggregation_function) or 
+[transformation_function](Variables#aggregation_function) are 
+obviously related to one detector only (and not to the entire module).
 
 But some others could be a "replica" of an existing global common variable and will be 
-used to override the defined global behavior by a different one specific to one detector.
+used to override the defined global behavior by a different one specific to one detector 
+or one of its rule.
+
 This is the case of `disabled` feature:
 - the `detectors_disabled` global variable allows to disable every alerting rules of every 
 detectors in the module. It is set to `false` by default obviously.
@@ -103,7 +106,7 @@ detector.
 It could exist some variables very specific to one or a subset of modules. They could 
 be global or per detector basis and should be explained in the module readme.
 
-There a defined in a local `./variables.tf` file in the module.
+They will be defined in a local `./variables.tf` file in the module.
 
 ### Locals
 
