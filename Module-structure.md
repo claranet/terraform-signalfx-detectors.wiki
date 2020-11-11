@@ -1,7 +1,35 @@
 ### Content
 
-Each module provides a similar content. Some are common to every modules and others are 
-specific to each one.
+Every modules belongs to the `/modules` root directory and provide a similar content. 
+
+#### TLDR
+
+```
+├── common
+│   ├── filter-tags
+│   │   ├── locals.tf
+│   │   ├── outputs.tf
+│   │   ├── README.md
+│   │   └── variables.tf
+│   ├── locals.tf
+│   ├── modules.tf
+│   ├── variables.tf
+│   └── versions.tf
+├── modules
+│   ├── [mymodule]
+│   │   ├── common-locals.tf -> ../../common/locals.tf
+│   │   ├── common-modules.tf -> ../../common/modules.tf
+│   │   ├── common-variables.tf -> ../../common/variables.tf
+│   │   ├── common-versions.tf -> ../../common/versions.tf
+│   │   ├── detectors-[mymodule].tf
+│   │   ├── locals.tf
+│   │   ├── outputs.tf
+│   │   ├── README.md
+│   │   └── variables.tf
+```
+
+The `common-` prefixed files provide common content to every modules.
+Other files are specifically written or generated for each module.
 
 #### Detectors
 
