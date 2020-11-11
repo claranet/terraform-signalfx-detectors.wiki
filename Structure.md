@@ -117,12 +117,13 @@ not support.
 #### Common
 
 Locals are often used to "share" repetitive code over modules without to have to deal 
-with the complexity of a full submodule.
+with the complexity of a full submodule (which help to keep the structure as flat as 
+possible as recommended by HashiCorp).
 
 These locals are defined in the `./common-locals.tf` file which is a symlink to 
 `/common/locals.tf` file.
 
-For example, the default filtering on Virtual machine state for heartbeat detectors is 
+For example, the default filtering on virtual machine state for heartbeat detectors is 
 defined here.
 
 #### Specific
@@ -142,8 +143,8 @@ the `./outputs.tf` file which must be generated.
 
 ### Documentation
 
-Every modules should have its own documentation to let the user know how to use it 
-and especially any specificities compared to other modules.
+Every modules should have its own documentation to help the user to use it and 
+especially inform of any specificities to know compared to other modules.
 
 The local `README.md` file is generated thanks to Jinja Generator and its corresponding 
 configuration file `readme.yaml`.
@@ -158,64 +159,65 @@ configuration (like discovery rules in containerized environment).
 
 ### Sub-modules
 
-Some sub-modules could be used inside the detectors modules. Either if it is common 
-or specific to a module they will be defined respectively in `common-modules.tf` 
-(a symlink to `/common/modules.tf`) or in the local `./modules.tf` file.
+Some sub-modules could be used through [module 
+composition](https://www.terraform.io/docs/modules/composition.html) by a 
+module of detectors to extend its features.
 
-The filtering using our tagging convention with `env` and `sfx_monitored` dimensions  
-by default or yours if you specified custom filters is built from the common 
-`filter-tags` module.
+Either if it is a common or a specific, they will be defined respectively in 
+`common-modules.tf` (a symlink to `/common/modules.tf`) or in the local 
+`./modules.tf` file.
+
+For example, the default filtering in modules is defined from an output of the 
+`filter-tags` common module and often leverages the our 
+[Tagging convention](Tagging-convention) to work.
 
 ### Version
 
-Terraform requirements and versions constraints are defined in the `common-versions.tf` 
-which is, again, a symlink to `/common/versions.tf`.
+Terraform [requirements and versions 
+constraints](https://www.terraform.io/docs/configuration/version-constraints.html) 
+are defined in the `common-versions.tf` which is, again, a symlink to 
+`/common/versions.tf`.
 
 For now, this is the same for every modules but specific versions constraint could be 
-also defined per module.
+also defined per module in a local `./versions.tf` file.
 
 ## Source
 
-We try to keep module atomic, easy to use and which address 
-common scenarios. This is why we limit the module to depend 
-on only one source of data.
+We try to keep module atomic, easy to use and which address common scenarios. This is 
+why we limit the modules to depend each one of only one source of metrics.
 
-If you want to monitor a service which could depend of 
-multiple different [agent 
+If you want to monitor a service which could depend on multiple different sources like [agent 
 monitors](https://docs.signalfx.com/en/latest/integrations/agent/monitors/_monitor-config.html#monitor-list) 
-for example we recommend to cut it into separate module.
+we recommend to cut it into separate module.
 
-This will also ease to defined an heartbeat detector per 
-module depending on its single source of data.
+This will also ease to define one heartbeat detector per module to check the health of 
+its related source of metrics.
 
 ## Cutout
 
-Split your detectors into as much different modules as it could 
-exist different predictable situations.
+Split your detectors into as much different modules as it could exist different 
+predictable situations.
 
-Having big modules with lot of detectors is not a problem itself 
-but it increases the risk to miss of flexibility.
-Proposing atomic module will allow users to pick up only what 
+Having big modules with lot of detectors is not a problem itself but it increases the 
+risk to miss of flexibility. Proposing atomic module will allow users to pick up only what 
 they want without to disable some detectors.
 
 ### Examples
 
-* There is a `common` Kubernetes module which should work in any 
-case (at least if the agent is deployed with the official [Helm 
+* There is a `common` Kubernetes module which should work in any case (at least if the 
+agent is deployed with the official [Helm 
 chart](https://github.com/signalfx/signalfx-agent/blob/master/deployments/k8s/helm/). 
-The `volume` detectors should also be useful for everybody but 
-has its own separated module while it requires non default 
-agent configuration which could not be done everywhere.
-Finally, there are other modules fully specific to the situation. 
-For example, `ingress-nginx` makes sens only if Nginx Ingress 
-Controller is deployed in the Kubernetes cluster.
+The `volume` detectors should also be useful for everybody but has its own separated 
+module while it requires non default agent configuration which could not be done 
+everywhere. Finally, there are other modules fully specific to the situation. For 
+example, `ingress-nginx` makes sens only if Nginx Ingress Controller is deployed in 
+the Kubernetes cluster.
 
-* The GCP `cloud-sql` monitoring is broken down into a `common` 
-module which works for every cases and engine specific module 
-(for MySQL or PostgreSQL) only relevant depending on the engine 
-used. There is also a separate module `failover` because it 
-requires to explicitly filter in failover (it will raise false 
-alert if applied on master instances).
+* The GCP `cloud-sql` monitoring is broken down into a `common` module which works 
+for every cases and engine specific module (for MySQL or PostgreSQL) only relevant 
+depending on the engine used. There is also a separate module `failover` because it 
+requires to explicitly filter in failover (it will raise false alert if applied on 
+master instances).
 
 ## Heartbeat
 
@@ -223,33 +225,27 @@ In general we define one [Heartbeat
 detector](https://docs.signalfx.com/en/latest/detect-alert/alert-condition-reference/heartbeat-check.html) 
 per module. 
 
-This allows to simulate, from a generic way and without any 
-complex dependency or specific custom script, an health-check 
-for the monitored service.
+This allows to simulate, from a generic way and without any complex dependency or 
+specific custom script, an health-check for the monitored service.
 
-You can see this as an alternative of a Nagios status check or 
-a [Datadog service 
+You can see this as an alternative of a Nagios status check or a [Datadog service 
 check](https://docs.datadoghq.com/developers/service_checks/).
 
-This is a good practice we set to be alerted when monitoring 
-is broken and metrics are no longer collected. For example, 
-after a configuration change mistake in the agent.
+This is a good practice we set to be alerted when monitoring is broken and metrics 
+are no longer collected. For example, after a configuration change mistake in the 
+agent.
 
-Be careful, heartbeat is not always relevant especially 
-for inherently highly volatile resources which could stop 
-to report "normally". For cloud IAAS instances (AWS EC2,
-GCP GCE, Azure VM) we add filters to every heartbeat 
-detectors to prevent alerts coming from downscaled 
-instances in cloud environment.
+Be careful, heartbeat is not always relevant especially for inherently highly 
+volatile resources which could stop to report "normally". For cloud IAAS instances 
+(AWS EC2, GCP GCE, Azure VM) we add filters by default to every heartbeat 
+detectors to prevent alerts coming from downscaled instances in cloud environment.
 
-Also, you need to choose smartly the dimensions used for 
-its aggregation because every "group" stopping to report 
-data point will raise alert.
+Also, you need to choose smartly the dimensions used for its aggregation because 
+every "group" stopping to report data point will raise alert.
 
-Finally, we try to use a maximum of one heartbeat per 
-module. While each module should has only one source of 
-data, it is not useful to create more of them else this 
-will lead to duplicated alerts when service is down.
+Finally, we try to use a maximum of one heartbeat per module. While each module 
+should has only one source of metrics, it is not useful to create more of them else 
+this will lead to duplicated alerts when source is down.
 
 ### Examples
 
@@ -257,41 +253,36 @@ For [Apache](https://httpd.apache.org/), the [Datadog service
 check](https://docs.datadoghq.com/integrations/apache/?tab=host#service-checks) 
 is `apache.can_connect` which:
 
-> Returns `CRITICAL` if the Agent cannot connect to the 
-configured `apache_status_url`, otherwise returns OK
+> Returns `CRITICAL` if the Agent cannot connect to the configured 
+`apache_status_url`, otherwise returns OK
 
-Behind the scene, this is a simple check done just before 
-to collect the metrics, you can [check this 
+Behind the scene, this is a simple check done just before to collect the metrics, 
+you can [check this 
 yourself](https://github.com/DataDog/integrations-core/blob/master/apache/datadog_checks/apache/apache.py#L71) 
 given that the code of integrations is opensource.
 
-As you can, see if "status url" responds you will get an 
-`OK` AND every metrics collected after, else a `CRITICAL` 
-without any metrics.
+As you can, see if "status url" responds you will get an `OK` AND every metrics 
+collected after, else a `CRITICAL` without any metrics.
 
-On SignalFx there is no equivalent of "service check" 
-because this is a metric focused monitoring tool exactly 
-as [Prometheus](https://prometheus.io/) which only 
-supports numerical data.
+On SignalFx there is no equivalent of "service check" because this is a metric 
+focused monitoring tool exactly as [Prometheus](https://prometheus.io/) which 
+only supports numerical data.
 
-Nevertheless, Apache metrics are collected from the 
-exact same way connecting to the Apache status url so:
+Nevertheless, Apache metrics are collected from the exact same way connecting 
+to the Apache status url so:
 
-* If metrics are received, the monitor can connect.
-* If metrics do not come, the monitor can connect.
+* If metrics are received, the monitor can connect (`OK`)
+* If metrics do not come, the monitor cannot connect (`CRITICAL`)
 
-Using an heartbeat to check data points arrival does 
-basically the same as the Datadog service check.
+Using an heartbeat to check data points arrival does basically the same as the 
+Datadog service check.
 
-However, heartbeat do not always make sens. For 
-example, check if every single serverless function 
-or container still send metrics would be absurd 
-because disappearing is something "normal" for 
-this kind of dynamic resources.
+However, heartbeat do not always make sens. For example, check if every single 
+serverless function or container still send metrics would be absurd because 
+disappearing is something "normal" for this kind of dynamic infrastucture.
 
-About dimension to pick for aggregation, it could 
-depends on the granularity of each metric. For 
-example, postgresql monitor collect set of metrics 
-for each database. In general, we do not want to 
-be alerted when a database is dropped but only 
+About dimension to pick for aggregation, it could depends on the granularity of 
+each metric. For example, postgresql monitor collect set of metrics for each 
+database. In general, we do not want to be alerted when a database is dropped but only 
 when the server does not respond anymore.
+
