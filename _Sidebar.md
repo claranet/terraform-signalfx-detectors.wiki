@@ -2,11 +2,13 @@
 
 * [Wiki home](Home)
 
-### User
+### Usage
 
+* [Guidance](Guidance)
 * [Tips](Tips)
+* [Examples](Example)
 
-### Developper
+### Development
 
 * [Structure](Structure)
 * [Templating](Templating)
