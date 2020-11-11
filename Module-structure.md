@@ -1,12 +1,104 @@
 ### Content
 
+Each module provides a similar content. Some are common to every modules and others are 
+specific to each one.
+
 #### Detectors
+
+The detectors and their alerting rules are written in a `./*-detectors.tf` file defining 
+[Terraform detector 
+resource](https://registry.terraform.io/providers/splunk-terraform/signalfx/latest/docs/resources/detector) 
+from the [Terraform SignalFx 
+provider](https://registry.terraform.io/providers/splunk-terraform/signalfx/latest/docs).
+
+The code leverages Terraform 
+[funtions](https://www.terraform.io/docs/configuration/functions.html), 
+[expressions](https://www.terraform.io/docs/configuration/expressions.html)
+and 
+[SignalFlow](https://docs.signalfx.com/en/latest/getting-started/concepts/analytics-signalflow.html) 
+capabilities to make the detectors customizable thanks to inputs variables from the user 
+(or their default value when not defined by the user).
+
+Detectors must use our templating model (wiki) which is based on all these notions.
 
 #### Variables
 
-common variables and specific ones
+Variables allow user to adapt the configuration of detectors to suit their own 
+requirements and needs. They are all [Terraform 
+variables](https://www.terraform.io/docs/configuration/variables.html).
+
+By convention, their name use underscore `_` as separator when applicable.
+
+##### Common global
+
+There are global variables common to every modules and make the experience repeatable 
+and homogeneous through multiple deployments.
+
+There a defined in a local `./common-variables.tf` file which is a symlink to the 
+`/common/variables.tf` file.
+
+These variables impact the entire module changing every detectors inside.
+
+This is the case of `notifications` or `environment` variables which are, in general, 
+the only required variables to use a module. They define very opinionated way to 
+configure SignalFx detectors spitting deployment per environment and defining 
+notifications recipients per severity basis.
+
+##### Common per detector
+
+They are also variables common to every modules but with a scope limited to one 
+detector inside its module.
+
+There a defined in a local `./variables.tf` file in the module.
+
+The name of these variables is always prefixed by the detector `id` which is a "short and 
+canonical name" of the detector.
+
+Some variables like `[id]_aggregation_function` or `[id]_transformation_function` are 
+obviously useful only per detector.
+
+But some others could be a "replica" of an existing global common variable and will be 
+used to override the defined global behavior by a different one specific to one detector.
+This is the case of `disabled` feature:
+- the `detectors_disabled` global variable allows to disable every alerting rules of every 
+detectors in the module. It is set to `false` by default obviously.
+- the `[id]_disabled` per detector variable allows to disable every rules of one detector.
+In general, it is `false` by default but it could be `true` for a detector not enough 
+generic to be usable in "when desired" only.
+- the `[id]_disabled_[severity]` per detector variable allows to disable one rule of one 
+detector.
+
+##### Specific
+
+It could exist some variables very specific to one or a subset of modules. They could 
+be global or per detector basis and should be explained in the module readme.
+
+There a defined in a local `./variables.tf` file in the module.
 
 #### Locals
+
+Terraform [locals](https://www.terraform.io/docs/configuration/locals.html) are 
+powerful because they allow to use all terraform capabilities that variables do 
+not support.
+
+##### Common
+
+Locals are often used to "share" repetitive code over modules without to have to deal 
+with the complexity of a full submodule.
+
+These locals are defined in the `./common-locals.tf` file which is a symlink to 
+`/common/locals.tf` file.
+
+For example, the default filtering on Virtual machine state for heartbeat detectors is 
+defined here.
+
+##### Specific
+
+As for variables it is possible to define locals specific to one module into 
+local `./local.tf` file.
+
+For example, the `usage` module defines a local for `aggregation_function` which make 
+the module usable for parent or child org thanks to the `is_parent` flag variable.
 
 #### Documentation
 
