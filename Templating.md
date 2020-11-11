@@ -28,7 +28,8 @@ even so.
 ## Thresholds
 
 This is probably the most obvious Templating mechanism to explain. This is a basic need for 
-the user to be able to adapt the thresholds of their detectors alerts rules.
+the user to be able to adapt the thresholds of their detectors alerts rules according to 
+their needs.
 
 The thresholds values will be used in [SignalFlow 
 program](https://registry.terraform.io/providers/splunk-terraform/signalfx/latest/docs/resources/detector#program_text) 
@@ -38,30 +39,32 @@ and in [rules
 descriptions](https://registry.terraform.io/providers/splunk-terraform/signalfx/latest/docs/resources/detector#description) 
 to show limit in alerts.
 
-You can set thresholds from the Terraform variables `[id]_threshold_[severity]` where 
-`id` represents the detector and `severity` its rule using its corresponding threshold.
+You can set thresholds from the [threshold](Variables#threshold) [variables](#Variables).
 Or you can decide to hard-code the value because it does not make sens to change it and 
 will only provide a way to break the detector.
 
-Indeed, each detector should do one check but it could have different rules for this check 
-operating at different severity. For example, `Critical` for `CPU>90%` and `Major` for 
-`CPU>90% and CPU<90%`.
-
-Each desired severity must have its rule and each rule must have its threshold.
-That said, you can create detector with only one rule or not dependent rules.
+Each threshold implies its own alerting rule and a detector could have multiple rules in 
+to operate at different severity level. For example, `Critical` for `CPU>90%` and 
+`Major` for `CPU>90% and CPU<90%`.
 
 ## Rules dependency
 
 Think to dependency rules for a detector with multiple rules. This will avoid to trigger 
-multiple alerts for the same problem. In the previous example, we do not raise `Critical` 
-AND `Major` alerts when `CPU>90%`.
+multiple alerts for the same problem.
+
+In the previous example, we do not raise `Critical` AND `Major` alerts when `CPU>90%`.
+There is no native feature in SignalFx to configure explicit dependency between two rules, 
+so you will have to "negate" your first condition in the second one.
+
+That said, you can create detector with only one rule or not dependent rules.
 
 ## Disabling
 
-The `disabled`, `[id]_disabled` and `[id]_disabled_[severity]` make it possible to disable 
-alerting rules respectively for the entire module, per detector or per detector and rule basis.
+The [disabled](Variables#disabled) [variables](#Variables) make it possible to disable 
+alerting rules at different level depending on the scope of the variable.
 
 It is very similar to thresholds but has their higher level variables for bulk configuration.
+For example, disabling all rules of a detector or only the critical rule.
 
 ## Naming
 
