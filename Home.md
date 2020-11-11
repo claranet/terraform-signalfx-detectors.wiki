@@ -43,10 +43,15 @@ monitoring coverage.
 
 ## Where to start?
 
-Check the [Usage Guidance](Guidance) documentation first, try to import one of the 
+Check the [Guidance](Guidance) documentation first, try to import one of the 
 existing module and configure it to suit your need well.
 
-If you are not satisfied but still have similar goal, please open an issue to discuss.
+If not enough do not hesitate to also check other documentations in the __Usage__ 
+section of this wiki.
+
+If you are not satisfied by the way it works or it cannot fit your needs but you 
+are still interesting by the approach and the goal of this project, please open an 
+issue to discuss.
 
 If you want to go further in usage, customization or even contribution, check the 
-Development documentations section.
+documentations in the __Development__ section of this wiki.
