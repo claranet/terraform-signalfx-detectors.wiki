@@ -7,7 +7,8 @@ Providing variables is the key to allow user adapt the behavior to meet their re
 We can see the templating rules as a mechanism which defines the behavior of a detector 
 depending on variables values which will change the underlying code (terraform or signalflow).
 
-Check the full list of variables on wiki, most of them are used in templating below.
+Check the full list of available [variables](Variables), most of them are used in templating 
+below.
 
 ## Default values
 
