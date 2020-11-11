@@ -107,11 +107,21 @@ how to collect (only agent) + sample config depending of situation (i.e. discove
 
 #### Modules
 
-tagging convention / default filtering
+Some submodule could be used inside the detectors modules. Either if it is common 
+or specific to a module they will be defined respectively in `common-modules.tf` 
+(a symlink to `/common/modules.tf`) or in the local `./modules.tf` file.
+
+The filtering using our tagging convention with `env` and `sfx_monitored` dimensions  
+by default or yours if you specified custom filters is built from the common 
+`filter-tags` module.
 
 #### Version
 
-terraform requirements
+Terraform requirements and versions constraints are defined in the `common-versions.tf` 
+which is, again, a symlink to `/common/versions.tf`.
+
+For now, this is the same for every modules but specific versions constraint could be 
+also defined per module.
 
 ### Source
 
