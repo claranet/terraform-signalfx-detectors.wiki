@@ -5,8 +5,10 @@
 ### Usage
 
 * [Guidance](Guidance)
+* [Tagging convention](Tagging-convention)
+* [Notifications binding](Notifications-binding)
 * [Tips](Tips)
-* [Examples](Example)
+* [Examples](Examples)
 
 ### Development
 
