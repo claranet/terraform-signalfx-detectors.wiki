@@ -4,15 +4,17 @@ Here are templating tips and rules used to create detectors.
 
 Providing variables is the key to allow user adapt the behavior to meet their requirement.
 
-We can see the templating rules as a mechanism which defines the behavior of a detector 
-depending on variables values which will change the underlying code (terraform or signalflow).
+We can see the templating as a mechanism which defines the behavior of a detector depending 
+on variables values which will change the underlying code (
+[Terraform](https://www.terraform.io/) or 
+[SignalFlow](https://dev.splunk.com/observability/docs/signalflow/function_method_list)).
 
 Check the full list of available [variables](Variables), most of them are used in templating 
 below.
 
 ## Default values
 
-Providing (or not) default values for variables could help (or force) users to configure 
+Providing (or not) default values for [variables](#Variables) could help (or force) users to configure 
 properly his monitoring.
 
 * define default value as recommendation for everybody when possible.
@@ -25,12 +27,21 @@ even so.
 
 ## Thresholds
 
-This is probably the most obvious templating mechanism to explain. This is a basic need for 
+This is probably the most obvious Templating mechanism to explain. This is a basic need for 
 the user to be able to adapt the thresholds of their detectors alerts rules.
 
-You must set the threshold in signalflow programm from the terraform variables 
-`[id]_threshold_[severity]` where `id` is identifies the detector and `severity` its rule 
-using its corresponding threshold.
+The thresholds values will be used in [SignalFlow 
+program](https://registry.terraform.io/providers/splunk-terraform/signalfx/latest/docs/resources/detector#program_text) 
+for [when 
+function](https://dev.splunk.com/observability/docs/signalflow/functions/when_function/) 
+and in [rules 
+descriptions](https://registry.terraform.io/providers/splunk-terraform/signalfx/latest/docs/resources/detector#description) 
+to show limit in alerts.
+
+You can set thresholds from the Terraform variables `[id]_threshold_[severity]` where 
+`id` represents the detector and `severity` its rule using its corresponding threshold.
+Or you can decide to hard-code the value because it does not make sens to change it and 
+will only provide a way to break the detector.
 
 Indeed, each detector should do one check but it could have different rules for this check 
 operating at different severity. For example, `Critical` for `CPU>90%` and `Major` for 
@@ -148,8 +159,10 @@ method to `90` for a latency to ignore few high MTS.
 
 ## Severity
 
+You must use `*_notifications` variables 
+
 Playing with [severities](https://docs.signalfx.com/en/latest/detect-alert/set-up-detectors.html#severity) 
-will help to judge the criticity, the purpose and the scope of an alert. 
+will help to judge the criticality, the purpose and the scope of an alert. 
 
 Here are the binding to follow by convention for every modules:
 
@@ -166,9 +179,6 @@ dashboard for proactive treatment or to help providing troubleshooting inputs in
 more important problem.
 5. `Info` must not notify at all. Often used for debugging purpose or to notice not incident 
 events.
-
-__Note__: the `[*_]notifications` variables is a map/object which bind each severity on its 
-own list of recipients.
 
 ## No data
 
