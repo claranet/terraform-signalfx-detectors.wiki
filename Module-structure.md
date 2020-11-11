@@ -5,6 +5,7 @@ Every modules belongs to the `/modules` root directory and provide a similar con
 ### TLDR
 
 ```
+.
 ├── common
 │   ├── filter-tags
 │   │   ├── locals.tf
@@ -15,17 +16,17 @@ Every modules belongs to the `/modules` root directory and provide a similar con
 │   ├── modules.tf
 │   ├── variables.tf
 │   └── versions.tf
-├── modules
-│   ├── [mymodule]
-│   │   ├── common-locals.tf -> ../../common/locals.tf
-│   │   ├── common-modules.tf -> ../../common/modules.tf
-│   │   ├── common-variables.tf -> ../../common/variables.tf
-│   │   ├── common-versions.tf -> ../../common/versions.tf
-│   │   ├── detectors-[mymodule].tf
-│   │   ├── locals.tf
-│   │   ├── outputs.tf
-│   │   ├── README.md
-│   │   └── variables.tf
+└── modules
+    └── [mymodule]
+        ├── common-locals.tf -> ../../common/locals.tf
+        ├── common-modules.tf -> ../../common/modules.tf
+        ├── common-variables.tf -> ../../common/variables.tf
+        ├── common-versions.tf -> ../../common/versions.tf
+        ├── detectors-[mymodule].tf
+        ├── locals.tf
+        ├── outputs.tf
+        ├── README.md
+        └── variables.tf
 ```
 
 The `common-` prefixed files provide common content to every modules.
