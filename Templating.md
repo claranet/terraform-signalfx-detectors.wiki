@@ -172,26 +172,28 @@ will help to judge the criticality, the purpose and the scope of an alert.
 ## No data
 
 Think to no data and handle it. Indeed, often we create detectors on real situations. It is 
-good, but it is also important to think at how they behave in no or few, irregular data 
+good, but it is also important to think at how they behave in a no or few/irregular data 
 presence.
 
 Take a load balancer 5xx errors percentage as example:
 
-* In most of the cases, load balancer will continually receive, at least, few requests but 
-not always. 
-* But for testing environment, we could expect to receive irregular traffic depending on 
-developpers tests.
+* In most of the cases, load balancer will continually receive few requests.
+* however in some cases, the traffic be very rare and erratic. For example, in testing environment, 
+we could expect to receive irregular traffic depending on developpers tests.
 
-Imagine load balancer receive only one request resulting in 5xx error and no more traffic 
-after that during 24h: 
+Now, imagine a load balancer receives only one request resulting in 5xx error and no more traffic 
+after that during long time, says one day.
 
-* The percentage of errors will be considered as high (100%)
-* but not persisted enough time to want to raise alert
-* however, without traffic, no more data and this is the last dapatoint which will determine 
-the evaluation singly
-* given that this last datapoint is in error so the detector will raise an alert which 
-seem not relevant.
+* The percentage of errors will be considered as high (one request received, one request in 
+5xx => 100% errors)
+* But with only one request in error, not persisted on long enough period we do not want to 
+raise alert.
+* however without traffic there is no more data coming and the evaluation of the detector will 
+be done as well even if it is based on only one irrelevant datapoint.
+* Here this single datapoint is in error so the detector will raise an alert and it could 
+remain until new data come "to reset" the evaluation, here one day.
 
 To avoid this kind of undesired behavior we encourage to use [extrapolation 
 policy](https://docs.signalfx.com/en/latest/charts/chart-builder.html#extrapolation-policy-and-max-extrapolations-missing-datapoints) 
-or [fill](https://developers.signalfx.com/signalflow_analytics/methods/fill_stream_method.html) signalflow method.
+or [fill](https://developers.signalfx.com/signalflow_analytics/methods/fill_stream_method.html) 
+SignalFlow method.
