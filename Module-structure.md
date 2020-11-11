@@ -1,9 +1,8 @@
 ## Content
-### Content
 
 Every modules belongs to the `/modules` root directory and provide a similar content. 
 
-#### TLDR
+### TLDR
 
 ```
 ├── common
@@ -32,7 +31,7 @@ Every modules belongs to the `/modules` root directory and provide a similar con
 The `common-` prefixed files provide common content to every modules.
 Other files are specifically written or generated for each module.
 
-#### Detectors
+### Detectors
 
 The detectors and their alerting rules are written in a `./*-detectors.tf` file defining 
 [Terraform detector 
@@ -50,7 +49,7 @@ capabilities to make the detectors customizable thanks to inputs variables from 
 
 Detectors must use our templating model (wiki) which is based on all these notions.
 
-#### Variables
+### Variables
 
 Variables allow user to adapt the configuration of detectors to suit their own 
 requirements and needs. They are all [Terraform 
@@ -58,7 +57,7 @@ variables](https://www.terraform.io/docs/configuration/variables.html).
 
 By convention, their name use underscore `_` as separator when applicable.
 
-##### Common global
+#### Common global
 
 There are global variables common to every modules and make the experience repeatable 
 and homogeneous through multiple deployments.
@@ -73,7 +72,7 @@ the only required variables to use a module. They define very opinionated way to
 configure SignalFx detectors spitting deployment per environment and defining 
 notifications recipients per severity basis.
 
-##### Common per detector
+#### Common per detector
 
 They are also variables common to every modules but with a scope limited to one 
 detector inside its module.
@@ -97,20 +96,20 @@ generic to be usable in "when desired" only.
 - the `[id]_disabled_[severity]` per detector variable allows to disable one rule of one 
 detector.
 
-##### Specific
+#### Specific
 
 It could exist some variables very specific to one or a subset of modules. They could 
 be global or per detector basis and should be explained in the module readme.
 
 There a defined in a local `./variables.tf` file in the module.
 
-#### Locals
+### Locals
 
 Terraform [locals](https://www.terraform.io/docs/configuration/locals.html) are 
 powerful because they allow to use all terraform capabilities that variables do 
 not support.
 
-##### Common
+#### Common
 
 Locals are often used to "share" repetitive code over modules without to have to deal 
 with the complexity of a full submodule.
@@ -121,7 +120,7 @@ These locals are defined in the `./common-locals.tf` file which is a symlink to
 For example, the default filtering on Virtual machine state for heartbeat detectors is 
 defined here.
 
-##### Specific
+#### Specific
 
 As for variables it is possible to define locals specific to one module into 
 local `./local.tf` file.
@@ -129,14 +128,14 @@ local `./local.tf` file.
 For example, the `usage` module defines a local for `aggregation_function` which make 
 the module usable for parent or child org thanks to the `is_parent` flag variable.
 
-#### Outputs
+### Outputs
 
 Each module provides an output of every entire detectors resources defined inside.
 This is a list of Terraform 
 [outputs](https://www.terraform.io/docs/configuration/outputs.html) defined in 
 the `./outputs.tf` file which must be generated.
 
-#### Documentation
+### Documentation
 
 Every modules should have its own documentation to let the user know how to use it 
 and especially any specificities compared to other modules.
@@ -152,9 +151,9 @@ It should contains:
 - Free notes on useful information about detectors behaviors or recommendations for 
 configuration (like discovery rules in containerized environment).
 
-#### Modules
+### Sub-modules
 
-Some submodule could be used inside the detectors modules. Either if it is common 
+Some sub-modules could be used inside the detectors modules. Either if it is common 
 or specific to a module they will be defined respectively in `common-modules.tf` 
 (a symlink to `/common/modules.tf`) or in the local `./modules.tf` file.
 
@@ -162,7 +161,7 @@ The filtering using our tagging convention with `env` and `sfx_monitored` dimens
 by default or yours if you specified custom filters is built from the common 
 `filter-tags` module.
 
-#### Version
+### Version
 
 Terraform requirements and versions constraints are defined in the `common-versions.tf` 
 which is, again, a symlink to `/common/versions.tf`.
@@ -170,7 +169,7 @@ which is, again, a symlink to `/common/versions.tf`.
 For now, this is the same for every modules but specific versions constraint could be 
 also defined per module.
 
-### Source
+## Source
 
 We try to keep module atomic, easy to use and which address 
 common scenarios. This is why we limit the module to depend 
@@ -184,7 +183,7 @@ for example we recommend to cut it into separate module.
 This will also ease to defined an heartbeat detector per 
 module depending on its single source of data.
 
-### Cutout
+## Cutout
 
 Split your detectors into as much different modules as it could 
 exist different predictable situations.
@@ -194,7 +193,7 @@ but it increases the risk to miss of flexibility.
 Proposing atomic module will allow users to pick up only what 
 they want without to disable some detectors.
 
-#### Examples
+### Examples
 
 * There is a `common` Kubernetes module which should work in any 
 case (at least if the agent is deployed with the official [Helm 
@@ -213,7 +212,7 @@ used. There is also a separate module `failover` because it
 requires to explicitly filter in failover (it will raise false 
 alert if applied on master instances).
 
-### Heartbeat
+## Heartbeat
 
 In general we define one [Heartbeat 
 detector](https://docs.signalfx.com/en/latest/detect-alert/alert-condition-reference/heartbeat-check.html) 
@@ -247,7 +246,7 @@ module. While each module should has only one source of
 data, it is not useful to create more of them else this 
 will lead to duplicated alerts when service is down.
 
-#### Examples
+### Examples
 
 For [Apache](https://httpd.apache.org/), the [Datadog service 
 check](https://docs.datadoghq.com/integrations/apache/?tab=host#service-checks) 
