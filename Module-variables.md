@@ -1,23 +1,131 @@
-## Common
+Every variables have different properties:
+- `required`: not to be confused with the terraform notion which make any variable without 
+default value required. Here it means required to __declare__ in the detectors templating.
+These variables could be dormant (empty value) but are declared as terraform variable in 
+the module and this variable is used in the terraform resources.
+- `scopes`: a variable must have, at least, one scope. In case of multiple scopes are 
+supported so there exist different variable for each scope which could override the scope 
+of its "higher version" variable. It could be `global`, per `detector` (prefix name with 
+`[id]_`) or per `rule` per detector (prefix name with `[id]_` and suffix it with `_[severity]`.
+- `type` which refer to [terraform type 
+constaints](https://www.terraform.io/docs/configuration/types.html)
+- `description`: a short summary of what it does
 
-Here are rules common to every modules.
 
-### Required
+## `environment`
 
-Here are required rules.
+__description__: Infrastructure environment
 
-### Optional
+__type__: `string`
 
-Here are optional rules.
+__required__: `true`
 
-## Per detector
+__scopes__: `global`
 
-### Required
+## `notifications`
 
-Here are required rules.
+__description__: Default notification recipients list per severity
 
-### Optional
+__type__: ```object({
+    critical=list(string)
+    major=list(string)
+    minor=list(string)
+    warning=list(string)
+    info=list(string)
+  })```
 
-Here are optional rules.
+__required__: `true`
 
-Here are rules specific to each detector.
+__scopes__: `global`, `detector`
+
+## `prefixes`
+
+__description__: Prefixes list to prepend between brackets on every monitors names before environment
+
+__type__: `list`
+
+__required__: `true`
+
+__scopes__: `global`
+
+## `filter_custom_includes`
+
+__description__:"List of tags to include when custom filtering is used"
+
+__type__: `list`
+
+__required__: `true`
+
+__scopes__: `global`
+
+## `filter_custom_excludes`
+
+__description__:"List of tags to exclude when custom filtering is used"
+
+__type__: `list`
+
+__required__: `true`
+
+__scopes__: `global`
+
+## `disabled`
+
+__description__:"Disable all detectors in this module"
+
+__type__: `bool`
+
+__required__: `true`
+
+__scopes__: `global`, `detector`, `rule`
+
+## `aggregation_function`
+
+__description__: Aggregation function and group by for [id] detector (i.e. `.mean(by=['host'])`)
+
+__type__: `string`
+
+__required__: `true`
+
+__scopes__: `detector`
+
+## `transformation_function`
+
+__description__: Transformation function for [id] detector (i.e. `.mean(over='5m')`)"
+
+__type__: `string`
+
+__required__: `true`
+
+__scopes__: `detector`
+
+## `threshold`
+
+__description__: [severity] threshold for [id] detector"
+
+__type__: `number`
+
+__required__: `false`
+
+__scopes__: `rule`
+
+## `lasting_duration_seconds`
+
+__description__: Minimum duration that conditions must be true before raising alert (in seconds)
+
+__type__: `number`
+
+__required__: `false`
+
+__scopes__: `detector`
+
+}
+
+variable "at_least_percentage" {
+__description__: Percentage of lasting that conditions must be true before raising alert (>= 0.0 and <= 1.0)
+
+__type__: `number`
+
+__required__: `false`
+
+__scopes__: `detector`
+}
