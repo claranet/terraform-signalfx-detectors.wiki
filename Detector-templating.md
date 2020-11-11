@@ -22,13 +22,6 @@ define their own adapted to his use case.
 disable it by default to avoid to many false alerts and let advanced users to configure it 
 even so.
 
----------------------------
-
-
-
-* `*_threshold[_severity]` obviously give ability to change thresholds.
-* `*_disabled[_severity]` make it possible to disable alerting rule(s).
-
 ### Filtering
 
 The variables `filter_custom_includes` and `filter_custom_excludes` allow to change the 
@@ -145,16 +138,8 @@ policy](https://docs.signalfx.com/en/latest/charts/chart-builder.html#extrapolat
 or [fill](https://developers.signalfx.com/signalflow_analytics/methods/fill_stream_method.html) signalflow method.
 
 
-### Documentation
+---------------------------
 
-Adding a `README.md` at the root of the module providing:
 
-* general documentation on the purpose of this module, its scope...
-* requirements listing
-* metrics collection how to (i.e. agent configuration sample)
-* usage example
-* notes about specificities or behavior
-
-will help the users to understand and customize module to satisfy 
-their own constaints.
-
+* `*_threshold[_severity]` obviously give ability to change thresholds.
+* `*_disabled[_severity]` make it possible to disable alerting rule(s).
