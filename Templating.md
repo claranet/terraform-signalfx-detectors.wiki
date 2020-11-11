@@ -5,11 +5,11 @@ Here are templating tips and rules used to create detectors.
 Providing variables is the key to allow user adapt the behavior to meet their requirement.
 
 We can see the templating as a mechanism which defines the behavior of a detector depending 
-on variables values which will change the underlying code (
-[Terraform](https://www.terraform.io/) or 
+on variables values which will change the underlying code 
+([Terraform](https://www.terraform.io/) or 
 [SignalFlow](https://dev.splunk.com/observability/docs/signalflow/function_method_list)).
 
-Check the full list of available [variables](Variables), most of them are used in templating 
+Check the full list of available [variables](Variables), most of them are used in Templating 
 below.
 
 ## Default values
@@ -69,10 +69,10 @@ For example, disabling all rules of a detector or only the critical rule.
 ## Naming
 
 The alert subject and body are determined from different information:
-- the `environment` variable value
+- the [environment](Variables#environment) [variable](#Variables) value
 - the [severity](https://registry.terraform.io/providers/splunk-terraform/signalfx/latest/docs/resources/detector#severity) 
 choose for the rule
-- the defined threshold for this severity rule.
+- the defined [threshold](Variables#threshold) for this severity rule.
 - the [name](https://registry.terraform.io/providers/splunk-terraform/signalfx/latest/docs/resources/detector#name) 
 argument must be `format("%s %s", local.detector_name_prefix, "[summary]")` where `summary` is a short description 
 of the check done, what it monitors like `Memory usage`.
@@ -84,7 +84,7 @@ the threshold value for more context like `is too high > ${var.[id]_threshold_[s
 ### Example
 
 Suppose following values:
-- `id` of the detector is `memory`
+- `id` of the detector is `memory` (used to prefix [variables](Variables) names)
 - `environment = "Testing"`
 - `severity = "Critical"`
 - `threshold = 90`
