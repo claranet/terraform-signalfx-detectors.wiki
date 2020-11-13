@@ -1,3 +1,66 @@
+Here is a guide to use detectors from this repository. Keep in mind this collection of 
+detectors is spitted into separate similar, based on the same model but different, 
+[Terraform](https://www.terraform.io/) 
+(modules)[https://www.terraform.io/docs/configuration/modules.html) which all use the 
+the [detector](https://registry.terraform.io/providers/splunk-terraform/signalfx/latest/docs/resources/detector) 
+resource from the [SignalFx 
+provider](https://registry.terraform.io/providers/splunk-terraform/signalfx/latest).
+
+## Stack
+
+## Modules
+
+This repository is a collection of modules fully independent and autonomous 
+without any "root" module as entry point.
+However from the point of view of the Terraform [registry](https://registry.terraform.io/) 
+a repository is a module which could have (and use) several sub-modules.
+To match this logic we created a fake root module and all modules of detectors 
+are available and listed as `sub-modules` in this [repository 
+registry](https://registry.terraform.io/modules/claranet/detectors/signalfx/latest).
+
+### Use
+
+To use a module simply follow its local README.md file. It should contain every required 
+information to setup it correctly in your existing Terraform [stack](#Stack) including:
+- a guideline common to every modules
+- some generic resources like related docs but contextualized to the module
+- specific notes and requirements depending on the purpose and dependencies of the module
+
+### Compose 
+
+Please, explore the modules list, pick some modules fitting your needs and follow 
+their instructions to import and use them.
+
+You have to understand that one module does not always correspond to one "target" to monitor.
+This is true for a basic use case like `nginx` for example but sometimes a service is splitted 
+into multiple modules for different known use cases and for better flexibility.
+
+Indeed you can compose your monitoring with one, some or all "fragments" available depending 
+on your situation. There are plenty of reasons to do that:
+
+- reduce a big service in small pieces: [Kubernetes](https://kubernetes.io/) for example is 
+a huge one. It provides plethora of features and all are often not used or some metrics could 
+simply not be available depending on the installation. In this case and for others we have a 
+`common` module which should work for every situations and so which do not contain any 
+detector related to the "master" nodes and [control plane 
+components](https://kubernetes.io/docs/concepts/overview/components/#control-plane-components) 
+which are simply not viewable for managed Kubernetes clusters like [GCP 
+GKE](https://cloud.google.com/kubernetes-engine).
+
+- different versions: rds mysql or postgresql
+
+- handle different use cases: sometimes a same software could be used for different purpose 
+or usage and depending on that you will not monitor it from the same way: redis (cache, queue, database)
+
+service could 
+depends on the same data (i.e. metrics) but 
+
+ to understand is that you need to explore the available modules to 
+select 
+## Detectors
+
+config etc
+
 * module splitted to meet different scenarios, import each fragment depending on your need
 
 * follow module readme to deploy configure and learn about any eventual specific information.
