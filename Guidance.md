@@ -113,6 +113,8 @@ In general do not aggregate is the most generic and easy way but:
 - datapointsToExclude (whitelist filtering)
 - service discovery
 - kubernetes 2 deployuments
+- use globalDimension with caution because it will impact every metrics (and could generate heartbeat alert for each little change)
+- use extraDimensions to add scope / context to detectors
 
 
 
