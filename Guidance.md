@@ -1,7 +1,7 @@
 Here is a guide to use detectors from this repository. Keep in mind this collection of 
 detectors is spitted into separate similar, based on the same model but different, 
 [Terraform](https://www.terraform.io/) 
-(modules)[https://www.terraform.io/docs/configuration/modules.html) which all use the 
+[modules](https://www.terraform.io/docs/configuration/modules.html) which all use the 
 the [detector](https://registry.terraform.io/providers/splunk-terraform/signalfx/latest/docs/resources/detector) 
 resource from the [SignalFx 
 provider](https://registry.terraform.io/providers/splunk-terraform/signalfx/latest).
