@@ -28,35 +28,16 @@ information to setup it correctly in your existing Terraform [stack](#Stack) inc
 
 ### Compose 
 
-Please, explore the modules list, pick some modules fitting your needs and follow 
-their instructions to import and use them.
+Please, explore the modules list, pick some modules fitting your needs and follow their 
+instructions to import and use them.
 
 You have to understand that one module does not always correspond to one "target" to monitor.
-This is true for a basic use case like `nginx` for example but sometimes a service is splitted 
-into multiple modules for different known use cases and for better flexibility.
+This is true for a basic use case like `nginx` for example but sometimes it could be splited  
+into multiple modules for different known use cases to provide a maximum of flexibility.
 
 Indeed you can compose your monitoring with one, some or all "fragments" available depending 
-on your situation. There are plenty of reasons to do that:
+on your situation. There are [plenty of reasons](Structure#splitting) to do that.
 
-- reduce a big service in small pieces: [Kubernetes](https://kubernetes.io/) for example is 
-a huge one. It provides plethora of features and all are often not used or some metrics could 
-simply not be available depending on the installation. In this case and for others we have a 
-`common` module which should work for every situations and so which do not contain any 
-detector related to the "master" nodes and [control plane 
-components](https://kubernetes.io/docs/concepts/overview/components/#control-plane-components) 
-which are simply not viewable for managed Kubernetes clusters like [GCP 
-GKE](https://cloud.google.com/kubernetes-engine).
-
-- different versions: rds mysql or postgresql
-
-- handle different use cases: sometimes a same software could be used for different purpose 
-or usage and depending on that you will not monitor it from the same way: redis (cache, queue, database)
-
-service could 
-depends on the same data (i.e. metrics) but 
-
- to understand is that you need to explore the available modules to 
-select 
 ## Detectors
 
 config etc
