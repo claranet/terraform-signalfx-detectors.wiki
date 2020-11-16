@@ -1,7 +1,7 @@
 Here is a list of usual customization rules and tips or recommendations possible to use for 
 their detectors configuration.
-This is not an exhaustive list but should provide key features for most of the users.
-Detailed explanations how are created and how work this in [Templating](Templating).
+This is not an exhaustive list but it should provide key features for most of the users.
+More detailed explanations it is work are available on [Templating](Templating).
 
 ## Model
 
@@ -14,7 +14,7 @@ Most spread metadata type is the `dimensions` and they are central in the detect
 configuration because their behavior could highly depend on these.
 
 For example, [filtering](#Filtering) and [aggregation](#Aggregation) will use dimensions 
-as source to operate and the revelance of alerting on [heartbeat](#Heartbeat) detectors 
+as source to operate and the relevance of alerting on [heartbeat](#Heartbeat) detectors 
 depend on these filtering and aggregation "rules".
 
 Metadata available on metrics mainly come from the data source they come from. For example, 
