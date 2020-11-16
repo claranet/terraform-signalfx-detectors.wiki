@@ -8,6 +8,39 @@ provider](https://registry.terraform.io/providers/splunk-terraform/signalfx/late
 
 ## Stack
 
+Before to import a module of detectors you will need to setup a new Terraform.
+
+### Bootstrap
+
+Here is the very minimal terraform configuration to use a module:
+
+```hcl
+versions requirements + provider declaration
+```
+
+Now you can init this stack:
+
+```bash
+terraform init
+```
+
+And add one or multiple modules.
+
+### Compose 
+
+Please, explore the modules list, pick some modules fitting your needs and follow their 
+instructions to import them. A stack is basically an import of one or multiple modules 
+of detectors.
+
+You have to understand that one module does not always correspond to one "target" to monitor.
+This is true for a basic use case like `nginx` for example but sometimes it could be splited  
+into multiple modules for different known use cases to provide a maximum of flexibility.
+
+Indeed you can compose your monitoring with one, some or all "fragments" available depending 
+on your situation. There are [plenty of reasons](Structure#splitting) to do that but you only 
+need to keep in mind there could have multiple different modules to monitor the same service 
+so you have to check every related modules and choose the ones you want.
+
 ## Modules
 
 This repository is a collection of modules fully independent and autonomous 
@@ -26,19 +59,26 @@ information to setup it correctly in your existing Terraform [stack](#Stack) inc
 - some generic resources like related docs but contextualized to the module
 - specific notes and requirements depending on the purpose and dependencies of the module
 
-### Compose 
+In general this will as simple as : 
 
-Please, explore the modules list, pick some modules fitting your needs and follow their 
-instructions to import and use them.
+```hcl
+module import
+```
 
-You have to understand that one module does not always correspond to one "target" to monitor.
-This is true for a basic use case like `nginx` for example but sometimes it could be splited  
-into multiple modules for different known use cases to provide a maximum of flexibility.
+The [environment](Variables#environment] and [notifications](Variables#notifications) are 
+2 common required variables but each module can have specific required variables.
 
-Indeed you can compose your monitoring with one, some or all "fragments" available depending 
-on your situation. There are [plenty of reasons](Structure#splitting) to do that but you only 
-need to keep in mind there could have multiple different modules to monitor the same service 
-so you have to check every related modules and choose the ones you want.
+### Configure
+
+The same way you assigned `environment` and `notifications` required variables you can 
+define any optional variables the module proposes.
+
+Here are a list of [common variables](Variables) available for modules configuration and 
+you can find some tips and [templating rules](Templating) to configure them thanks it these 
+variables.
+
+It could also have some options specific to a module which should be explained in the local 
+README.md of the module.
 
 ## Detectors
 
