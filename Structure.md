@@ -7,15 +7,15 @@ Every modules belongs to the `/modules` root directory and provide a similar con
 ```
 .
 ├── common
-│   ├── filter-tags
-│   │   ├── locals.tf
-│   │   ├── outputs.tf
-│   │   ├── README.md
-│   │   └── variables.tf
-│   ├── locals.tf
-│   ├── modules.tf
-│   ├── variables.tf
-│   └── versions.tf
+│   ├── filter-tags
+│   │   ├── locals.tf
+│   │   ├── outputs.tf
+│   │   ├── README.md
+│   │   └── variables.tf
+│   ├── locals.tf
+│   ├── modules.tf
+│   ├── variables.tf
+│   └── versions.tf
 └── modules
     └── [mymodule]
         ├── common-locals.tf -> ../../common/locals.tf
@@ -188,12 +188,12 @@ why we limit the modules to depend each one of only one source of metrics.
 
 If you want to monitor a service which could depend on multiple different sources like [agent 
 monitors](https://docs.signalfx.com/en/latest/integrations/agent/monitors/_monitor-config.html#monitor-list) 
-we recommend to cut it into separate module.
+we recommend to split it into separate module.
 
 This will also ease to define one heartbeat detector per module to check the health of 
 its related source of metrics.
 
-## Cutout
+## Splitting
 
 Split your detectors into as much different modules as it could exist different 
 predictable situations.
@@ -202,22 +202,74 @@ Having big modules with lot of detectors is not a problem itself but it increase
 risk to miss of flexibility. Proposing atomic module will allow users to pick up only what 
 they want without to disable some detectors.
 
-### Examples
+The rule is simple: as soon as you notice or think about different use cases, scenarios, 
+"ways to use" so please divide the implementation into separate modules. It could be 
+simply because you estimate some detectors could be used without to want the others.
 
-* There is a `common` Kubernetes module which should work in any case (at least if the 
-agent is deployed with the official [Helm 
-chart](https://github.com/signalfx/signalfx-agent/blob/master/deployments/k8s/helm/). 
-The `volume` detectors should also be useful for everybody but has its own separated 
-module while it requires non default agent configuration which could not be done 
-everywhere. Finally, there are other modules fully specific to the situation. For 
-example, `ingress-nginx` makes sens only if Nginx Ingress Controller is deployed in 
-the Kubernetes cluster.
+There are plenty of reasons or explanations to split modules but keep in mind that 
+splitting too much is better than splitting not enough.
 
-* The GCP `cloud-sql` monitoring is broken down into a `common` module which works 
-for every cases and engine specific module (for MySQL or PostgreSQL) only relevant 
-depending on the engine used. There is also a separate module `failover` because it 
-requires to explicitly filter in failover (it will raise false alert if applied on 
-master instances).
+#### Break down the complexity
+
+Sometimes a module is just too big because the service expose too many metrics and have 
+too many different anomalies known. You should not have different data sources in the 
+same module but having multiple modules on the same data source is good if it allows user 
+to better understand the goal and scope of each one. It should also help maintainability.
+
+For example, [Kubernetes](https://kubernetes.io/docs/home/) is a big one and it could be 
+better to create modules for different each identified component it is composed by.
+
+#### Isolate different data sources
+
+A same "target" / service to monitor could have different source of metrics to collect.
+It could be either complementary or simply different way to achieve the same goal.
+In any case, a module should limit the number of dependencies and leading complexity so 
+we prefer to keep one source per module.
+
+For example, the detectors from `kubernetes-volumes` module could belongs to 
+`kubernetes-common` because it addresses common needs useful to everybody. Nevertheless, 
+volumes metrics depend on another agent monitor (and so different data source) so it has 
+its own module (with its own metrics collection requirements).
+
+#### Guarantee atomic usage
+
+Sometimes user does not need or simply does not want to monitor a part of the proposed 
+scope. Either because it does not make sens in his case or because he does not use the 
+underlying feature the alerting rules depend on.
+
+For example, `ingress-nginx` exists only in Kubernetes environment. However, everybody 
+using Kubernetes does not use fatally [Nginx 
+ingress](https://kubernetes.github.io/ingress-nginx/). 
+
+#### Provide different versions
+
+The same service could have different versions or different ways to use it. In this 
+case, it seem better to create as many modules as different use case you can predict.
+For example, AWS [RDS](https://aws.amazon.com/rds/) or 
+[Elasticache](https://aws.amazon.com/fr/elasticache/) propose respectively 
+MySQL/PostgreSQL/Aurora and Redis/Memcached.
+
+The same software could also provides different set of metrics depending on its version. 
+For example, [Elasticsearch](https://www.elastic.co/) has a different list of valid 
+thread pool between versions `1.x`, `2.0` and `2.1+`.
+
+The monitoring on the same software could also change depending on its configuration.
+For example, we do not monitor the same metrics for a Mysql database using MyISAM or 
+InnoDB. There could have different metrics and detectors for each engine.
+
+Finally, monitoring could also be to adapt depending on different king of usage for 
+a known software.
+For example, [Redis](https://redis.io/) could be used as Database, Cache or Queue 
+and anomalies or alerts will be very different for each one.
+
+#### Special cases
+
+Sometimes it could exist some tricky cases where it is better to split. Do it 
+as soon it could help user (for flexibility or understanding).
+
+For example the GCP `cloud-sql` monitoring is broken down into a `common` module 
+which works for every cases and a `failover` one because it requires to explicitly 
+filter in failover only (or master will trigger false alerts).
 
 ## Heartbeat
 
