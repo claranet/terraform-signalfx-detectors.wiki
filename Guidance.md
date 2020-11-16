@@ -3,7 +3,32 @@ their detectors configuration.
 This is not an exhaustive list but should provide key features for most of the users.
 Detailed explanations how are created and how work this in [Templating](Templating).
 
-## tagging convention
+## Model
+
+First, you need to understand that one metric could generate lot of different MTS (time 
+series) and each one its own set of datapoints (depending on the reporting interval of 
+the metric).
+
+MTS is simply an unique combination of a metric with its all available metadata attached.
+Most spread metadata type is the `dimensions` and they are central in the detectors 
+configuration because their behavior could highly depend on these.
+
+For example, [filtering](#Filtering) and [aggregation](#Aggregation) will use dimensions 
+as source to operate and the revelance of alerting on [heartbeat](#Heartbeat) detectors 
+depend on these filtering and aggregation "rules".
+
+Metadata available on metrics mainly come from the data source they come from. For example, 
+every metrics from `aws` will all have some dimensions in common like `aws_account_id`.
+
+This also often determine how data are reported. If AWS often do not report data if there is 
+no "change" (i.e. no traffic on ELB), the SignalFx Smart Agent for example will always its 
+metrics at regular interval. In the same way, agent metrics are real time but cloud 
+integrations add a delay to collect metrics.
+
+So the data source and the metadata are crucial to create fine detectors in this repository 
+but also very useful to use existing ones and configure them properly.
+
+## filtering
   - monitoring config should be as generic as possible and rely on metadata from sources
   - every module implement a default tagging convention (in general from user inputs)
   - usual logic is filtering in on 
@@ -44,7 +69,7 @@ In general do not aggregate is the most generic and easy way but:
 - levels definition / best practices
 - how to mapping with example
 
-# agent config tips:
+## agent config tips:
 - standard deployment and others (disableHostDimensions + extraDimensions)
 - disableEndpointDimensions
 - dimensionTransformations
