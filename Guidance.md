@@ -1,4 +1,9 @@
-* tagging convention
+Here is a list of usual customization rules and tips or recommendations possible to use for 
+their detectors configuration.
+This is not an exhaustive list but should provide key features for most of the users.
+Detailed explanations how are created and how work this in [Templating](Templating).
+
+## tagging convention
   - monitoring config should be as generic as possible and rely on metadata from sources
   - every module implement a default tagging convention (in general from user inputs)
   - usual logic is filtering in on 
@@ -7,7 +12,7 @@
   - this could differ depending on the source of metrics either because dimensions are prefixed (aws_tag...) or not collected / available (newrelic, aws vpn, gcp).
   - if constraints do not allow to match this convention feel free to override with custom one
 
-* aggregation
+## aggregation
 - do not aggregate will evaluate every single MTS separately considering every avaiable dimensions values combination.
 advantage: will apply to every reporting resources no matter the situation and without to know them
 drawback: will be sensitive to the any dimensions changes (because of a new granularity or the disappearing of a MTS)
@@ -21,7 +26,7 @@ In general do not aggregate is the most generic and easy way but:
   - sometimes we want to evaluate at "higher" level (i.e. not by host but for the entire cluster)
   - some use cases could be very sensitive to dimensions / grouping changes (i.e. heartbeat)
 
-* heartbeat 
+## heartbeat 
 - perfect for healthcheck while it will fire alert for every group which do not report anymore.
 - but highly depends on aggregation which defines the groups to evaluate and consider as "unhealthy".
 - do not aggregate make the implementation generic but will lead to alert for every single disappearing MTS (a simple dimension change will remove old MTS and create a new one).
@@ -34,12 +39,12 @@ In general do not aggregate is the most generic and easy way but:
 - vm state are filtered out automatically to support downscaling from gcp, aws and azure.
 - when a MTS (when no aggregation) or a group of MTS (when aggregation) disappear and lead to heartbeat alert you need to wait 36h to signalfx consider as inactive and stop to raise alert on it.
 
-* notifications
+## notifications
 - severities
 - levels definition / best practices
 - how to mapping with example
 
-* agent config tips:
+# agent config tips:
 - standard deployment and others (disableHostDimensions + extraDimensions)
 - disableEndpointDimensions
 - dimensionTransformations
