@@ -36,7 +36,9 @@ This is true for a basic use case like `nginx` for example but sometimes it coul
 into multiple modules for different known use cases to provide a maximum of flexibility.
 
 Indeed you can compose your monitoring with one, some or all "fragments" available depending 
-on your situation. There are [plenty of reasons](Structure#splitting) to do that.
+on your situation. There are [plenty of reasons](Structure#splitting) to do that but you only 
+need to keep in mind there could have multiple different modules to monitor the same service 
+so you have to check every related modules and choose the ones you want.
 
 ## Detectors
 
