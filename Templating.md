@@ -110,8 +110,12 @@ If they are empty so it will apply the default filtering implementation for this
 general this is based on what we call our default [Tagging convention](Tagging-convention).
 
 You have to import the common `filter-tags` module and use its output as filters in every 
-detectors implemented. However, you still can add mandatory filters for each detector 
-directly into the code in addition to this mandatory one.
+detectors implemented. 
+
+However, you still can add mandatory filters for each detector directly into the code in 
+addition to this mandatory one but you should rely only of metadata provided by the data 
+source (or at least, available in general). Else, you have to document this required 
+"custom" dimension in the local module README.md.
 
 ## Aggregation
 
