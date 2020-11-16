@@ -12,19 +12,58 @@ Before to import a module of detectors you will need to setup a new Terraform.
 
 ### Bootstrap
 
-Here is the very minimal terraform configuration to use a module:
+Here is the very minimal terraform configuration required prior to use a module:
 
 ```hcl
-versions requirements + provider declaration
+terraform {
+  required_providers {
+    signalfx = {
+      source  = "splunk-terraform/signalfx"
+      version = ">= 4.26.4"
+    }
+  }
+  required_version = ">= 0.12.26"
+}
+
+provider "signalfx" {
+  # `my_token` will be generally retrieved from vault
+  auth_token = "my_token"
+  # replace `eu0` by your SignalFx realm
+  api_url    = "https://api.eu0.signalfx.com"
+}
 ```
 
-Now you can init this stack:
+Then, you can `init` this stack, this will install the provider:
 
 ```bash
-terraform init
+$ terraform init
+
+Initializing the backend...
+
+Initializing provider plugins...
+- Finding splunk-terraform/signalfx versions matching ">= 4.26.4"...
+- Installing splunk-terraform/signalfx v6.1.0...
+- Installed splunk-terraform/signalfx v6.1.0 (signed by a HashiCorp partner, key ID 8B5755E223754FC9)
 ```
 
-And add one or multiple modules.
+Now you can import as many modules as you want for this stack.
+
+### Environment
+
+The implementation of the modules is per `environment` based which is a [common required 
+variable](Variables#environment).
+
+Even if you can bypass this logic using a generic value like `global` it generally 
+recommended to define it from a variable which could be automatically populed by a 
+[wrapper](https://github.com/claranet/terraform-wrapper/#stack-path):
+
+```hcl
+variable "environment" {
+  type = string
+}
+```
+
+The rest of this documentation assumes this variable exists.
 
 ### Compose 
 
@@ -62,25 +101,203 @@ information to setup it correctly in your existing Terraform [stack](#Stack) inc
 In general this will as simple as : 
 
 ```hcl
-module import
+module "signalfx-detectors-smart-agent-memcached" {
+  source = "github.com/claranet/terraform-signalfx-detectors.git//modules/smart-agent-memcached?ref=master"
+
+  # common vars
+  #environment = var.environment
+  #notifications = local.notifications
+  # other variables, common or specific to this module
+}
 ```
 
-The [environment](Variables#environment] and [notifications](Variables#notifications) are 
-2 common required variables but each module can have specific required variables.
+In this example and for dev and test purpose we set source:
+- as [Github](https://www.terraform.io/docs/modules/sources.html#github)
+- using `master` as reference for the latest but not fully qualified source code
+
+For production ready configuration we would prefer the source as:
+- as [Terraform Registry](https://registry.terraform.io/modules/claranet/detectors/signalfx)
+- using desired `tag` as reference
+
+At this stage you can `init` to download module:
+
+```bash
+$ terraform init
+Initializing modules...
+Downloading github.com/claranet/terraform-signalfx-detectors.git?ref=master for signalfx-detectors-smart-agent-memcached...
+- signalfx-detectors-smart-agent-memcached in .terraform/modules/signalfx-detectors-smart-agent-memcached/modules/memcached
+Downloading github.com/claranet/terraform-signalfx-detectors.git for signalfx-detectors-smart-agent-memcached.filter-tags...
+- signalfx-detectors-smart-agent-memcached.filter-tags in .terraform/modules/signalfx-detectors-smart-agent-memcached.filter-tags/common/filter-tags
+```
 
 ### Configure
 
-The same way you assigned `environment` and `notifications` required variables you can 
-define any optional variables the module proposes.
+The [environment](Variables#environment] and [notifications](Variables#notifications) are 
+[variables](Variables) common to all modules as for all others with the scope 
+`global`. 
 
-Here are a list of [common variables](Variables) available for modules configuration and 
-you can find some tips and [templating rules](Templating) to configure them thanks it these 
-variables.
+These two variables are often the only required ones but some modules could propose more 
+specific customization at module level (`global`) which should be described in its own 
+README.md.
 
-It could also have some options specific to a module which should be explained in the local 
-README.md of the module.
+The `notifications` option is a Terraform 
+[object](https://www.terraform.io/docs/configuration/types.html#object-) which defines a
+[list](https://www.terraform.io/docs/configuration/types.html#list-) of recipients 
+following the [notification 
+format](https://registry.terraform.io/providers/splunk-terraform/signalfx/latest/docs/resources/detector#notification-format):
+
+```hcl
+variable "recipient" {
+  type = string
+  default = "signalfx@doc.null"
+}
+
+locals {
+  notification = format("Email,%s", var.recipient)
+  notifications = {
+    critical = [local.notification]
+    major    = [local.notification]
+    minor    = [local.notification]
+    warning  = []
+    info     = []
+  }
+}
+
+module "signalfx-detectors-smart-agent-memcached" {
+  source = "github.com/claranet/terraform-signalfx-detectors.git//modules/smart-agent-memcached?ref=master"
+
+  environment = var.environment
+  notifications = local.notifications
+}
+```
+
+Please see the [notification binding](Notification-binding) to more information how to 
+configure notifications for each severity.
+
+At this stage you already should be able to deploy every detectors of your module 
+configured at `global` level (i.e. notifications send by email except for `warning` 
+and `info` severity):
+
+```bash
+TF_VAR_environment=doc terraform apply -target=module.signalfx-detectors-smart-agent-memcached.signalfx_detector.memcached_hit_ratio
+
+An execution plan has been generated and is shown below.
+Resource actions are indicated with the following symbols:
+  + create
+
+Terraform will perform the following actions:
+
+  # module.signalfx-detectors-smart-agent-memcached.signalfx_detector.memcached_hit_ratio will be created
+  + resource "signalfx_detector" "memcached_hit_ratio" {
+      + id                = (known after apply)
+      + max_delay         = 0
+      + name              = "[doc] Memcached hit ratio"
+      + program_text      = <<~EOT
+            A = data('memcached_ops.hits', filter=filter('env', 'doc') and filter('sfx_monitored', 'true'))
+            B = data('memcached_ops.misses', filter=filter('env', 'doc') and filter('sfx_monitored', 'true'))
+            signal = (A / (A+B) * 100).publish('signal')
+            detect(when(signal < 60)).publish('MAJOR')
+            detect(when(signal < 80) and when(signal >= 60)).publish('MINOR')
+        EOT
+      + show_data_markers = true
+      + time_range        = 3600
+      + url               = (known after apply)
+
+      + rule {
+          + description           = "is too low < 60"
+          + detect_label          = "MAJOR"
+          + disabled              = false
+          + notifications         = [
+              + "Email,signalfx@doc.null",
+            ]
+          + parameterized_body    = <<~EOT
+                **Alert**:
+                *[{{ruleSeverity}}]{{{detectorName}}} {{{readableRule}}} ({{inputs.signal.value}})*
+                {{#if anomalous}}
+                **Triggered at**:
+                *{{timestamp}}*
+                {{else}}
+                **Cleared at**:
+                *{{timestamp}}*
+                {{/if}}
+                
+                {{#notEmpty dimensions}}
+                **Dimensions**:
+                *{{{dimensions}}}*
+                {{/notEmpty}}
+                
+                {{#if anomalous}}
+                {{#if runbookUrl}}**Runbook**:
+                Go to [this page]({{{runbookUrl}}}) for help and analysis.
+                {{/if}}
+                
+                {{#if tip}}**Tip**:
+                {{{tip}}}
+                {{/if}}
+                {{/if}}
+            EOT
+          + parameterized_subject = "[{{ruleSeverity}}]{{{detectorName}}} {{{readableRule}}} ({{inputs.signal.value}}) on {{{dimensions}}}"
+          + severity              = "Major"
+        }
+      + rule {
+          + description           = "is too low < 80"
+          + detect_label          = "MINOR"
+          + disabled              = false
+          + notifications         = [
+              + "Email,signalfx@doc.null",
+            ]
+          + parameterized_body    = <<~EOT
+                **Alert**:
+                *[{{ruleSeverity}}]{{{detectorName}}} {{{readableRule}}} ({{inputs.signal.value}})*
+                {{#if anomalous}}
+                **Triggered at**:
+                *{{timestamp}}*
+                {{else}}
+                **Cleared at**:
+                *{{timestamp}}*
+                {{/if}}
+                
+                {{#notEmpty dimensions}}
+                **Dimensions**:
+                *{{{dimensions}}}*
+                {{/notEmpty}}
+                
+                {{#if anomalous}}
+                {{#if runbookUrl}}**Runbook**:
+                Go to [this page]({{{runbookUrl}}}) for help and analysis.
+                {{/if}}
+                
+                {{#if tip}}**Tip**:
+                {{{tip}}}
+                {{/if}}
+                {{/if}}
+            EOT
+          + parameterized_subject = "[{{ruleSeverity}}]{{{detectorName}}} {{{readableRule}}} ({{inputs.signal.value}}) on {{{dimensions}}}"
+          + severity              = "Minor"
+        }
+    }
+
+Plan: 1 to add, 0 to change, 0 to destroy.
+
+Do you want to perform these actions?
+  Terraform will perform the actions described above.
+  Only 'yes' will be accepted to approve.
+
+  Enter a value: yes
+
+module.signalfx-detectors-smart-agent-memcached.signalfx_detector.memcached_hit_ratio: Creating...
+module.signalfx-detectors-smart-agent-memcached.signalfx_detector.memcached_hit_ratio: Creation complete after 1s [id=Em9lvMRAEAA]
+
+Apply complete! Resources: 1 added, 0 changed, 0 destroyed.
+```
+
+As you can see the `environment` configured as `doc` from `TF_VAR_environment` env var has been 
+used and is visible in the `plan`, as for `notifications` but there are lot more of options to 
+customize at detector (or rule) level.
 
 ## Detectors
+
+When you have imported a module and globally configured it
 
 config etc
 
