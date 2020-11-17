@@ -55,4 +55,4 @@ issue to discuss.
 
 If you want to go further, use advanced customization features or simply propose a change 
 or contribute yourself, please take a look to _Development__ section of this wiki which 
-describe a [module structue](Structure) and a [detector templating](Templating).
+describe a module [Structue](Structure) and a detector [Templating](Templating).
