@@ -43,8 +43,8 @@ monitoring coverage.
 
 ## Where to start?
 
-Check the [Getting-started] documentation first, try to import one of the existing module 
-and configure it to suit your need well.
+Check the [Getting started](Getting-started) documentation first, try to import one of 
+the existing module and configure it to suit your need well.
 
 Then, we recommend to check other documentations in the __Usage__ section of this wiki, 
 especially the [Guidance](Guidance).
