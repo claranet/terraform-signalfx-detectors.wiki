@@ -4,6 +4,7 @@
 
 - [Model](#model)
 - [Filtering](#filtering)
+  - [Multiple instances](#Multiple-instances)
 - [Aggregation](#aggregation)
 - [Heartbeat](#heartbeat)
 - [Notifications](#notifications)
@@ -70,6 +71,10 @@ However, this default convention could not fit your requirements and you can ove
 [filter_custom_excludes](Variables#filter_custom_excludes) [variables](#Variables) and 
 specifying your own filtering policy (or nothing) so feel free to change that.
 
+More information in [Templating filtering](Templating#Filtering) section.
+
+### Multiple instances
+
 You can also use these variables to import multiple times the same module with different 
 filtering policy to match different resources specifically (i.e. import and filter per `host`, 
 this will duplicate detector like the `Nagios` approach).
@@ -87,8 +92,6 @@ adding your filter to not match your "exception" with `filter_custom_excludes`.
 
 When importing multiple times the same module it is recommended to use the 
 [prefixes](Variables#prefixes) [variables](Variables).
-
-More information in [Templating filtering](Templating#Filtering) section.
 
 ## Aggregation
 
