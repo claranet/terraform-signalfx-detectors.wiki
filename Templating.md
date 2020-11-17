@@ -1,3 +1,22 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+:link: **Contents**
+
+- [Variables](#variables)
+- [Default values](#default-values)
+- [Thresholds](#thresholds)
+- [Rules dependency](#rules-dependency)
+- [Disabling](#disabling)
+- [Naming](#naming)
+  - [Example](#example)
+- [Filtering](#filtering)
+- [Aggregation](#aggregation)
+- [Transformation](#transformation)
+- [Notifications](#notifications)
+- [No data](#no-data)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 Here are templating tips and rules used to create detectors.
 
 ## Variables

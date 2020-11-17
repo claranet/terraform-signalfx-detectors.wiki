@@ -1,3 +1,21 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+:link: **Contents**
+
+- [`environment`](#environment)
+- [`notifications`](#notifications)
+- [`prefixes`](#prefixes)
+- [`filter_custom_includes`](#filter_custom_includes)
+- [`filter_custom_excludes`](#filter_custom_excludes)
+- [`disabled`](#disabled)
+- [`aggregation_function`](#aggregation_function)
+- [`transformation_function`](#transformation_function)
+- [`threshold`](#threshold)
+- [`lasting_duration_seconds`](#lasting_duration_seconds)
+- [`at_least_percentage`](#at_least_percentage)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 Every variables have different properties:
 - `required`: not to be confused with the terraform notion which make any variable without 
 default value required. Here it means required to __declare__ in the detectors templating.

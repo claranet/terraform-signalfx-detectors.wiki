@@ -1,3 +1,22 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+:link: **Contents**
+
+- [Model](#model)
+- [Filtering](#filtering)
+- [Aggregation](#aggregation)
+- [Heartbeat](#heartbeat)
+- [Notifications](#notifications)
+- [Agent configuration](#agent-configuration)
+  - [Deployment mode](#deployment-mode)
+    - [Kubernetes](#kubernetes)
+  - [Dimensions](#dimensions)
+  - [Service discovery](#service-discovery)
+  - [Filtering and extra metrics](#filtering-and-extra-metrics)
+  - [Troubleshooting](#troubleshooting)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 Here is a list of usual customization rules and tips or recommendations possible to use for 
 their detectors configuration.
 This is not an exhaustive list but it should provide key features for most of the users.

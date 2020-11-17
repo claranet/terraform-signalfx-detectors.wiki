@@ -1,3 +1,33 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+:link: **Contents**
+
+- [Content](#content)
+  - [TLDR](#tldr)
+  - [Detectors](#detectors)
+  - [Variables](#variables)
+    - [Common global](#common-global)
+    - [Common per detector](#common-per-detector)
+    - [Specific](#specific)
+  - [Locals](#locals)
+    - [Common](#common)
+    - [Specific](#specific-1)
+  - [Outputs](#outputs)
+  - [Documentation](#documentation)
+  - [Sub-modules](#sub-modules)
+  - [Version](#version)
+- [Source](#source)
+- [Splitting](#splitting)
+    - [Break down the complexity](#break-down-the-complexity)
+    - [Isolate different data sources](#isolate-different-data-sources)
+    - [Guarantee atomic usage](#guarantee-atomic-usage)
+    - [Provide different versions](#provide-different-versions)
+    - [Special cases](#special-cases)
+- [Heartbeat](#heartbeat)
+  - [Examples](#examples)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 ## Content
 
 Every modules belongs to the `/modules` root directory and provide a similar content. 

@@ -1,3 +1,14 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+:link: **Contents**
+
+- [Goal](#goal)
+- [Why](#why)
+- [Limits](#limits)
+- [Where to start?](#where-to-start)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 Welcome to the terraform-signalfx-detectors wiki!
 
 ## Goal

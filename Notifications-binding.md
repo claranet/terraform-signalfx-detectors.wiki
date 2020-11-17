@@ -1,3 +1,16 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+:link: **Contents**
+
+- [Severity](#severity)
+  - [`Critical`](#critical)
+  - [`Major`](#major)
+  - [`Minor`](#minor)
+  - [`Warning`](#warning)
+  - [`Info`](#info)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 Notifications binding for our modules are based on SignalFx detector rules 
 [severities](https://docs.signalfx.com/en/latest/detect-alert/set-up-detectors.html#severity).
 

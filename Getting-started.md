@@ -1,3 +1,18 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+:link: **Contents**
+
+- [Stack](#stack)
+  - [Bootstrap](#bootstrap)
+  - [Environment](#environment)
+  - [Compose](#compose)
+- [Modules](#modules)
+  - [Use](#use)
+  - [Configure](#configure)
+- [Detectors](#detectors)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 Here is a guide to use detectors from this repository. Keep in mind this collection of 
 detectors is spitted into separate similar, based on the same model but different, 
 [Terraform](https://www.terraform.io/) 

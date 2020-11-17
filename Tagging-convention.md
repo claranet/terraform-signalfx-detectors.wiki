@@ -1,3 +1,20 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+:link: **Contents**
+
+- [Convention](#convention)
+  - [Environment name](#environment-name)
+  - [Monitored flag](#monitored-flag)
+- [Goal](#goal)
+- [Dimensions](#dimensions)
+  - [Agent](#agent)
+  - [Cloud providers](#cloud-providers)
+    - [AWS](#aws)
+    - [Azure](#azure)
+    - [GCP](#gcp)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 The tagging convention is an opinionated choices of information to use to filter the detectors.
 Information come from SignalFx 
 [Metadata](https://docs.signalfx.com/en/latest/metrics-metadata/metrics-metadata.html#metrics-metadata)
