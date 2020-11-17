@@ -70,6 +70,24 @@ However, this default convention could not fit your requirements and you can ove
 [filter_custom_excludes](Variables#filter_custom_excludes) [variables](#Variables) and 
 specifying your own filtering policy (or nothing) so feel free to change that.
 
+You can also use these variables to import multiple times the same module with different 
+filtering policy to match different resources specifically (i.e. import and filter per `host`, 
+this will duplicate detector like the `Nagios` approach).
+
+In general, we prefer to enjoy the "automatic discovery" capability (i.e. like `Prometheus`) but 
+it could be useful to apply fine grained configuration of the detectors to different resources.
+
+If you want to make an exception you can:
+- import module once reusing the same filtering as the default in `filter_custom_includes` but 
+adding your filter to not match your "exception" with `filter_custom_excludes`.
+- import another one the module, this time only matching your "exception" from 
+`filter_custom_includes`.
+- then you can apply specific configuration like thresholds to the exception but keep a general 
+"rule" for the others
+
+When importing multiple times the same module it is recommended to use the 
+[prefixes](Variables#prefixes) [variables](Variables).
+
 More information in [Templating filtering](Templating#Filtering) section.
 
 ## Aggregation
