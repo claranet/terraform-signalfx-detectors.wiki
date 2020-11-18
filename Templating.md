@@ -91,6 +91,7 @@ The alert subject and body are determined from different information:
 - the [environment](Variables#environment) [variable](#Variables) value
 - the [severity](https://registry.terraform.io/providers/splunk-terraform/signalfx/latest/docs/resources/detector#severity) 
 choose for the rule
+- if defined, the [prefixes](Variables#prefixes) list will be added between the `severity` and `environment`
 - the defined [threshold](Variables#threshold) for this severity rule.
 - the [name](https://registry.terraform.io/providers/splunk-terraform/signalfx/latest/docs/resources/detector#name) 
 argument must be `format("%s %s", local.detector_name_prefix, "[summary]")` where `summary` is a short description 
@@ -106,12 +107,13 @@ Suppose following values:
 - `id` of the detector is `memory` (used to prefix [variables](Variables) names)
 - `environment = "Testing"`
 - `severity = "Critical"`
+- `prefixes` = ["MyClient", "MyStack"]`
 - `threshold = 90`
 - `name = format("%s %s", local.detector_name_prefix, "Memory usage")`
 - `rule.description = "is too high > ${var.memory_threshold_critical}"`
 
 The resulted full alert name will be : 
-> [Critical][Testing] Memory usage limit is too high > 90% (98.00336592970523) on {host=myhost}
+> [Critical][MyClient][MyStack][Testing] Memory usage limit is too high > 90% (98.00) on {host=myhost}
 
 The end will depend on the dimensions available on metrics used in signals.
 
