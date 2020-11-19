@@ -19,18 +19,18 @@
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
 Here is a list of usual customization rules and tips or recommendations possible to use for 
-their detectors configuration.
-This is not an exhaustive list but it should provide key features for most of the users.
-More detailed explanations it is work are available on [Templating](Templating).
+your detectors configuration.
+It is not an exhaustive list but it should provide key features for most of the users.
+More detailed explanations on how it works are available on [Templating](Templating).
 
 ## Model
 
-First, you need to understand that one metric could generate lot of different MTS (time 
-series) and each one its own set of datapoints (depending on the reporting interval of 
+First, you need to understand that one metric can generate lots of different MTS (time 
+series) and each one has its own set of datapoints (depending on the reporting interval of 
 the metric).
 
-MTS is simply an unique combination of a metric with its all available metadata attached.
-Most spread metadata type is the `dimensions` and they are central in the detectors 
+MTS is simply a unique combination of a metric with its all available metadata attached.
+The most common metadata type is the `dimensions` and dimensions are central in the detectors 
 configuration because their behavior could highly depend on these.
 
 For example, [filtering](#Filtering) and [aggregation](#Aggregation) will use dimensions 
@@ -40,8 +40,8 @@ depend on these filtering and aggregation "rules".
 Metadata available on metrics mainly come from the data source they come from. For example, 
 every metrics from `aws` will all have some dimensions in common like `aws_account_id`.
 
-This also often determine how data are reported. If AWS often do not report data if there is 
-no "change" (i.e. no traffic on ELB), the SignalFx Smart Agent for example will always its 
+This also determine how data are reported. If AWS do not report data if there is 
+no "change" (i.e. no traffic on ELB), the SignalFx Smart Agent for example will always send its 
 metrics at regular interval. In the same way, agent metrics are real time but cloud 
 integrations add a delay to collect metrics.
 
@@ -57,35 +57,35 @@ All modules implement a filtering strategy common to all their detectors based o
 The default behavior is to apply the [tagging convention](Tagging-convention) corresponding 
 to the module and its source.
 
-This how the modules are "per environment" oriented filtering by default on a specific and 
-allows the user to import multiple times the module for as many env as he has.
-If this convention could not apply to some modules this should be explained in their README.md.
+The "per environment" oriented filtering by default on a specific allows the user to 
+import multiple times the module for as many env as he likes.
+If this convention can not be applied to some modules it must be explained in their README.md.
 
-To use this convention you do not have anything to configure at detectors level but you will 
-have add dimensions to your metrics to match this the detectors filtering.
-For example, adding `env` dimension to your data source like `globalDimensions` for the 
-SignalFx Smart Agent or adding it as `tag` on an AWS service).
+To use this convention you do not have anything to configure at the detector level but you will 
+need to add dimensions to your metrics to match the detectors filters.
+For example, add the `env` dimension to your data source, using `globalDimensions` on the 
+SignalFx Smart Agent or add it as `tag` on an AWS service.
 
 However, this default convention could not fit your requirements and you can override it using 
 [filter_custom_includes](Variables#filter_custom_includes) and 
 [filter_custom_excludes](Variables#filter_custom_excludes) [variables](#Variables) and 
-specifying your own filtering policy (or nothing) so feel free to change that.
+specify your own filtering policy (or nothing) so feel free to change that.
 
-More information in [Templating filtering](Templating#Filtering) section.
+More information in the [Templating filtering](Templating#Filtering) section.
 
 ### Multiple instances
 
 You can also use these variables to import multiple times the same module with different 
-filtering policy to match different resources specifically (i.e. import and filter per `host`, 
+filtering policy to match different resources (i.e. import and filter per `host`, 
 this will duplicate detector like the `Nagios` approach).
 
 In general, we prefer to enjoy the "automatic discovery" capability (i.e. like `Prometheus`) but 
 it could be useful to apply fine grained configuration of the detectors to different resources.
 
 If you want to make an exception you can:
-- import module once reusing the same filtering as the default in `filter_custom_includes` but 
-adding your filter to not match your "exception" with `filter_custom_excludes`.
-- import another one the module, this time only matching your "exception" from 
+- import the module reusing the same filtering as the default in `filter_custom_includes` but 
+add your filter to not match your "exception" with `filter_custom_excludes`.
+- import the module once again, this time only matching your "exception" from 
 `filter_custom_includes`.
 - then you can apply specific configuration like thresholds to the exception but keep a general 
 "rule" for the others
@@ -95,29 +95,29 @@ When importing multiple times the same module it is recommended to use the
 
 ## Aggregation
 
-The default behavior of SignalFlow is to not aggregate all times series coming from a metric. 
-Indeed, it will evaluate every single MTS separately considering every avaiable metadata values 
+The default behavior of SignalFlow is to not aggregate every times series coming from a metric. 
+Indeed, it will evaluate every single MTS separately considering every available metadata values 
 combination.
 
 Detectors in this repository do not use aggregation by default as much as possible to work in a 
 maximum of scenarios.
 
-Nevertheless, sometimes we want to aggregate at "higher" level like evaluate an entire cluster 
+Nevertheless, sometimes we want to aggregate at a "higher" level like to evaluate an entire cluster 
 and not each of its members separately. In this case, the only way is to aggregate.
 
-The detectors in this repository as generic (at least by default) and it is not possible to know 
-in advance every available metadata available especially since they depend on each environment.
+Detectors in this repository are generic (at least by default) and it is not possible to know 
+in advance every available metadata available since they depend on each environment.
 This is why they use only "reserved" dimensions always available or, in some cases, special ones 
 which will be explained in the local README.md of the module.
 
-So, please be careful on detector which :
-- does not have aggregation by default, it will apply to all MTS so may be you would prefer to 
-explicitly aggregate to another level which does makes more sens in your environment.
-- does have a default aggregation because it is probably crucial to make the detector works and 
-if you change the aggregation you should probably keep every default dimensions and only add your 
-others specific to your environment.
+So, please be careful on detectors which :
+- do not have any aggregation by default, it will apply to all MTS so you will certainly prefer to 
+explicitly aggregate on another level which make more sense in your environment.
+- have a default aggregation because it is probably crucial to make the detector works and 
+if you change the aggregation you should probably keep every default dimensions and only add the
+one that are specific to your environment.
 
-A very good example is the [Hearbeat](#Heartbeat) based detectors which are very sensible at 
+A very good example is the [Hearbeat](#Heartbeat) detector which is very sensible at 
 these metadata aggregation which will determine the scope of the healthcheck.
 In general, try to define explicitly your own groups thanks to the 
 [aggregation_function](Variables#aggregation_function) [variable](#Variables) to embrace 
