@@ -14,7 +14,7 @@
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
 Here is a guide to use detectors from this repository. Keep in mind this collection of 
-detectors is spitted into separate similar, based on the same model but different, 
+detectors is splitted into separate, based on the same model but different, 
 [Terraform](https://www.terraform.io/) 
 [modules](https://www.terraform.io/docs/configuration/modules.html) which all use the 
 the [detector](https://registry.terraform.io/providers/splunk-terraform/signalfx/latest/docs/resources/detector) 
@@ -23,7 +23,7 @@ provider](https://registry.terraform.io/providers/splunk-terraform/signalfx/late
 
 ## Stack
 
-Before to import a module of detectors you will need to setup a new Terraform.
+Before to import a module of detectors you will need to setup a new Terraform stack.
 
 ### Bootstrap
 
@@ -68,7 +68,7 @@ Now you can import as many modules as you want for this stack.
 The implementation of the modules is per `environment` based which is a [common required 
 variable](Variables#environment).
 
-Even if you can bypass this logic using a generic value like `global` it generally 
+Even if you can bypass this logic using a generic value like `global` it is generally 
 recommended to define it from a variable which could be automatically populed by a 
 [wrapper](https://github.com/claranet/terraform-wrapper/#stack-path):
 
@@ -93,15 +93,15 @@ into multiple modules for different known use cases to provide a maximum of flex
 Indeed you can compose your monitoring with one, some or all "fragments" available depending 
 on your situation. There are [plenty of reasons](Structure#splitting) to do that but you only 
 need to keep in mind there could have multiple different modules to monitor the same service 
-so you have to check every related modules and choose the ones you want.
+so you have to check every related modules and choose the one you want.
 
 ## Modules
 
 This repository is a collection of modules fully independent and autonomous 
-without any "root" module as entry point.
+without any "root" module as an entry point.
 However from the point of view of the Terraform [registry](https://registry.terraform.io/) 
 a repository is a module which could have (and use) several sub-modules.
-To match this logic we created a fake root module and all modules of detectors 
+To match this logic we created a fake root module and all modules 
 are available and listed as `sub-modules` in this [repository 
 registry](https://registry.terraform.io/modules/claranet/detectors/signalfx/latest).
 
@@ -126,7 +126,7 @@ module "signalfx-detectors-smart-agent-memcached" {
 }
 ```
 
-In this example and for dev and test purpose we set source:
+In this example, for development and testing purpose we set the source:
 - as [Github](https://www.terraform.io/docs/modules/sources.html#github)
 - using `master` as reference for the latest but not fully qualified source code
 
@@ -134,7 +134,7 @@ For production ready configuration we would prefer the source as:
 - as [Terraform Registry](https://registry.terraform.io/modules/claranet/detectors/signalfx)
 - using desired `tag` as reference
 
-At this stage you can `init` to download module:
+At this stage you can `init` to download your modules:
 
 ```bash
 $ terraform init
@@ -151,7 +151,7 @@ The [environment](Variables#environment] and [notifications](Variables#notificat
 [variables](Variables) common to all modules as for all others with the scope 
 `global`. 
 
-These two variables are often the only required ones but some modules could propose more 
+These two variables are often the only required ones but some modules can propose more 
 specific customization at module level (`global`) which should be described in its own 
 README.md.
 
@@ -186,7 +186,7 @@ module "signalfx-detectors-smart-agent-memcached" {
 }
 ```
 
-Please see the [notification binding](Notification-binding) to more information how to 
+Please see the [notification binding](Notification-binding) for more information on how to 
 configure notifications for each severity.
 
 At this stage you already should be able to deploy every detectors of your module 
@@ -307,8 +307,8 @@ Apply complete! Resources: 1 added, 0 changed, 0 destroyed.
 ```
 
 As you can see the `environment` configured as `doc` from `TF_VAR_environment` env var has been 
-used and is visible in the `plan`, as for `notifications` but there are lot more of options to 
-customize at detector (or rule) level.
+used and is visible in the `plan`, as for `notifications` but there are lot more options to 
+customize at the detector (or rule) level.
 
 Note: to keep the output short we used `-target` option from Terraform [
 apply](https://www.terraform.io/docs/commands/apply.html#target-resource) command to only 
@@ -320,7 +320,7 @@ Now you can configure each detector or their rules. The way is the same than `gl
 configuration described above but with [variables](Variables) from `detector` and/or `rule` 
 scopes.
 
-A simple change could be to change a little default behavior of the previously deployed 
+A simple change could be to change a small behavior of the previously deployed 
 detector because it triggers to many alerts which are not relevant in our environment.
 
 So we can, for example, decrease the threshold value of the `major` rule for the 
@@ -528,6 +528,6 @@ module.signalfx-detectors-smart-agent-memcached.signalfx_detector.memcached_hit_
 Apply complete! Resources: 0 added, 1 changed, 0 destroyed.
 ```
 
-To understand what kind of usual customizations are available or any recommendations 
-how to configure their detectors in real use, please see the [Guidance](Guidance) 
+To understand what kind of usual customizations are available or any recommendations on
+how to configure your detectors in real use, please see the [Guidance](Guidance) 
 documentation.
