@@ -82,16 +82,39 @@ this will duplicate detector like the `Nagios` approach).
 In general, we prefer to enjoy the "automatic discovery" capability (i.e. like `Prometheus`) but 
 it could be useful to apply fine grained configuration of the detectors to different resources.
 
-If you want to make an exception you can:
-- import the module reusing the same filtering as the default in `filter_custom_includes` but 
-add your filter to not match your "exception" with `filter_custom_excludes`.
-- import the module once again, this time only matching your "exception" from 
-`filter_custom_includes`.
-- then you can apply specific configuration like thresholds to the exception but keep a general 
-"rule" for the others
-
 When importing multiple times the same module it is recommended to use the 
 [prefixes](Variables#prefixes) [variables](Variables).
+
+Here is an example which:
+- use the system module 2 times, one with higher threshold for a specific host and the other one with default threshold for all others hosts respecting the default tagging convention.
+- import once the module with default filtering in `filter_custom_includes` but excluding the host `with_different_threshold`.
+- import a second time but this time only filters on host `with_different_threshold`.
+
+```hcl
+module "signalfx-detectors-smart-agent-system-common" {
+  source = "../../modules/smart-agent_system-common"
+
+  environment   = var.environment
+  notifications = local.notifications
+
+  filter_custom_includes = [format("env:%s", var.environment), "sfx_monitored:true"]
+  filter_custom_excludes = ["host:with_different_threshold"]
+}
+
+module "signalfx-detectors-smart-agent-system-common-high-load" {
+  source = "../../modules/smart-agent_system-common"
+
+  environment   = var.environment
+  notifications = local.notifications
+
+  prefixes               = ["LOADED"]
+  filter_custom_includes = ["host:with_different_threshold"]
+
+  load_threshold_critical = 6
+  load_threshold_major    = 3
+}
+
+```
 
 ## Aggregation
 
