@@ -116,8 +116,8 @@ information to setup it correctly in your existing Terraform [stack](#Stack) inc
 In general this will as simple as : 
 
 ```hcl
-module "signalfx-detectors-smart-agent-memcached" {
-  source = "github.com/claranet/terraform-signalfx-detectors.git//modules/smart-agent-memcached?ref=master"
+module "signalfx-detectors-smart-agent_system-common" {
+  source = "github.com/claranet/terraform-signalfx-detectors.git//modules/smart-agent_system-common?ref=master"
 
   # common vars
   #environment   = var.environment
@@ -139,10 +139,10 @@ At this stage you can `init` to download your modules:
 ```bash
 $ terraform init
 Initializing modules...
-Downloading github.com/claranet/terraform-signalfx-detectors.git?ref=master for signalfx-detectors-smart-agent-memcached...
-- signalfx-detectors-smart-agent-memcached in .terraform/modules/signalfx-detectors-smart-agent-memcached/modules/memcached
-Downloading github.com/claranet/terraform-signalfx-detectors.git for signalfx-detectors-smart-agent-memcached.filter-tags...
-- signalfx-detectors-smart-agent-memcached.filter-tags in .terraform/modules/signalfx-detectors-smart-agent-memcached.filter-tags/common/filter-tags
+Downloading github.com/claranet/terraform-signalfx-detectors.git?ref=master for signalfx-detectors-smart-agent_system-common...
+- signalfx-detectors-smart-agent_system-common in .terraform/modules/signalfx-detectors-smart-agent_system-common/modules/smart-agent_system-common
+Downloading github.com/claranet/terraform-signalfx-detectors.git for signalfx-detectors-smart-agent_system-common.filter-tags...
+- signalfx-detectors-smart-agent_system-common.filter-tags in .terraform/modules/signalfx-detectors-smart-agent_system-common.filter-tags/common/filter-tags
 ```
 
 ### Configure
@@ -178,8 +178,8 @@ locals {
   }
 }
 
-module "signalfx-detectors-smart-agent-memcached" {
-  source = "github.com/claranet/terraform-signalfx-detectors.git//modules/smart-agent-memcached?ref=master"
+module "signalfx-detectors-smart-agent_system-common" {
+  source = "github.com/claranet/terraform-signalfx-detectors.git//modules/smart-agent_system-common?ref=master"
 
   environment   = var.environment
   notifications = local.notifications
@@ -194,7 +194,7 @@ configured at `global` level (i.e. notifications send by email except for `warni
 and `info` severity):
 
 ```bash
-TF_VAR_environment=doc terraform apply -target=module.signalfx-detectors-smart-agent-memcached.signalfx_detector.memcached_hit_ratio
+TF_VAR_environment=doc terraform apply -target=module.signalfx-detectors-smart-agent_system-common.signalfx_detector.cpu
 
 An execution plan has been generated and is shown below.
 Resource actions are indicated with the following symbols:
@@ -202,24 +202,22 @@ Resource actions are indicated with the following symbols:
 
 Terraform will perform the following actions:
 
-  # module.signalfx-detectors-smart-agent-memcached.signalfx_detector.memcached_hit_ratio will be created
-  + resource "signalfx_detector" "memcached_hit_ratio" {
+  # module.signalfx-detectors-smart-agent_system-common.signalfx_detector.cpu will be created
+  + resource "signalfx_detector" "cpu" {
       + id                = (known after apply)
       + max_delay         = 0
-      + name              = "[doc] Memcached hit ratio"
+      + name              = "[doc] System cpu utilization"
       + program_text      = <<~EOT
-            A = data('memcached_ops.hits', filter=filter('env', 'doc') and filter('sfx_monitored', 'true'))
-            B = data('memcached_ops.misses', filter=filter('env', 'doc') and filter('sfx_monitored', 'true'))
-            signal = (A / (A+B) * 100).publish('signal')
-            detect(when(signal < 60)).publish('MAJOR')
-            detect(when(signal < 80) and when(signal >= 60)).publish('MINOR')
+            signal = data('cpu.utilization', filter=filter('env', 'doc') and filter('sfx_monitored', 'true')), extrapolation='zero').min(over='1h').publish('signal')
+            detect(when(signal > 90)).publish('CRIT')
+            detect(when(signal > 85) and when(signal <= 90)).publish('MAJOR')
         EOT
       + show_data_markers = true
       + time_range        = 3600
       + url               = (known after apply)
 
       + rule {
-          + description           = "is too low < 60"
+          + description           = "is too high > 85""
           + detect_label          = "MAJOR"
           + disabled              = false
           + notifications         = [
@@ -255,8 +253,8 @@ Terraform will perform the following actions:
           + severity              = "Major"
         }
       + rule {
-          + description           = "is too low < 80"
-          + detect_label          = "MINOR"
+          + description           = "is too high > 90""
+          + detect_label          = "CRIT"
           + disabled              = false
           + notifications         = [
               + "Email,signalfx@doc.null",
@@ -300,8 +298,8 @@ Do you want to perform these actions?
 
   Enter a value: yes
 
-module.signalfx-detectors-smart-agent-memcached.signalfx_detector.memcached_hit_ratio: Creating...
-module.signalfx-detectors-smart-agent-memcached.signalfx_detector.memcached_hit_ratio: Creation complete after 1s [id=Em9lvMRAEAA]
+module.signalfx-detectors-smart-agent_system-common.signalfx_detector.cpu: Creating...
+module.signalfx-detectors-smart-agent_system-common.signalfx_detector.cpu: Creation complete after 1s [id=Em9lvMRAEAA]
 
 Apply complete! Resources: 1 added, 0 changed, 0 destroyed.
 ```
@@ -323,17 +321,17 @@ scopes.
 A simple change could be to change a small behavior of the previously deployed 
 detector because it triggers to many alerts which are not relevant in our environment.
 
-So we can, for example, decrease the threshold value of the `major` rule for the 
-`hit_ratio` detector and disable its `minor` rule.
+So we can, for example, decrease the threshold value of the `critical` rule for the 
+`cpu` detector and disable its `major` rule.
 
 ```hcl
-module "signalfx-detectors-smart-agent-memcached" {
-  source = "github.com/claranet/terraform-signalfx-detectors.git//modules/smart-agent-memcached?ref=master"
+module "signalfx-detectors-smart-agent_system-common" {
+  source = "github.com/claranet/terraform-signalfx-detectors.git//modules/smart-agent_system-common?ref=master"
 
-  environment                         = var.environment
-  notifications                       = local.notifications
-  memcached_hit_ratio_threshold_major = 30
-  memcached_hit_ratio_disabled_minor  = true
+  environment         = var.environment
+  notifications       = local.notifications
+  cpu_threshold_critical = 95
+  cpu_disabled_major  = true
 }
 ```
 
@@ -347,33 +345,67 @@ Resource actions are indicated with the following symbols:
 
 Terraform will perform the following actions:
 
-  # module.signalfx-detectors-smart-agent-memcached.signalfx_detector.memcached_hit_ratio will be updated in-place
-  ~ resource "signalfx_detector" "memcached_hit_ratio" {
+  # module.signalfx-detectors-smart-agent_system-common.signalfx_detector.cpu will be updated in-place
+  ~ resource "signalfx_detector" "cpu" {
         disable_sampling  = false
-        id                = "Em9lvMRAEAA"
+        id                = "EoOOHD-AAAA"
         max_delay         = 0
-        name              = "[doc] Memcached hit ratio"
+        name              = "[doc] System cpu utilization"
       ~ program_text      = <<~EOT
-            A = data('memcached_ops.hits', filter=filter('env', 'doc') and filter('sfx_monitored', 'true'))
-            B = data('memcached_ops.misses', filter=filter('env', 'doc') and filter('sfx_monitored', 'true'))
-            signal = (A / (A+B) * 100).publish('signal')
-          - detect(when(signal < 60)).publish('MAJOR')
-          - detect(when(signal < 80) and when(signal >= 60)).publish('MINOR')
-          + detect(when(signal < 30)).publish('MAJOR')
-          + detect(when(signal < 80) and when(signal >= 30)).publish('MINOR')
+            signal = data('cpu.utilization', filter=filter('env', 'doc') and filter('sfx_monitored', 'true'), extrapolation='zero').min(over='1h').publish('signal')
+          - detect(when(signal > 90)).publish('CRIT')
+          - detect(when(signal > 85) and when(signal <= 90)).publish('MAJOR')
+          + detect(when(signal > 95)).publish('CRIT')
+          + detect(when(signal > 85) and when(signal <= 95)).publish('MAJOR')
         EOT
         show_data_markers = true
         show_event_lines  = false
         teams             = []
         time_range        = 3600
-        url               = "https://app.signalfx.com/#/detector/Em9lvMRAEAA"
+        url               = "https://app.signalfx.com/#/detector/EoOOHD-AAAA"
 
+      - rule {
+          - description           = "is too high > 85" -> null
+          - detect_label          = "MAJOR" -> null
+          - disabled              = false -> null
+          - notifications         = [
+              - "Email,doc@signalfx.null",
+            ] -> null
+          - parameterized_body    = <<~EOT
+                **Alert**:
+                *[{{ruleSeverity}}]{{{detectorName}}} {{{readableRule}}} ({{inputs.signal.value}})*
+                {{#if anomalous}}
+                **Triggered at**:
+                *{{timestamp}}*
+                {{else}}
+                **Cleared at**:
+                *{{timestamp}}*
+                {{/if}}
+                
+                {{#notEmpty dimensions}}
+                **Dimensions**:
+                *{{{dimensions}}}*
+                {{/notEmpty}}
+                
+                {{#if anomalous}}
+                {{#if runbookUrl}}**Runbook**:
+                Go to [this page]({{{runbookUrl}}}) for help and analysis.
+                {{/if}}
+                
+                {{#if tip}}**Tip**:
+                {{{tip}}}
+                {{/if}}
+                {{/if}}
+            EOT -> null
+          - parameterized_subject = "[{{ruleSeverity}}]{{{detectorName}}} {{{readableRule}}} ({{inputs.signal.value}}) on {{{dimensions}}}" -> null
+          - severity              = "Major" -> null
+        }
       + rule {
-          + description           = "is too low < 30"
+          + description           = "is too high > 85"
           + detect_label          = "MAJOR"
-          + disabled              = false
+          + disabled              = true
           + notifications         = [
-              + "Email,signalfx@doc.null",
+              + "Email,doc@signalfx.null",
             ]
           + parameterized_body    = <<~EOT
                 **Alert**:
@@ -405,11 +437,11 @@ Terraform will perform the following actions:
           + severity              = "Major"
         }
       - rule {
-          - description           = "is too low < 60" -> null
-          - detect_label          = "MAJOR" -> null
+          - description           = "is too high > 90" -> null
+          - detect_label          = "CRIT" -> null
           - disabled              = false -> null
           - notifications         = [
-              - "Email,signalfx@doc.null",
+              - "Email,doc@signalfx.null",
             ] -> null
           - parameterized_body    = <<~EOT
                 **Alert**:
@@ -438,50 +470,14 @@ Terraform will perform the following actions:
                 {{/if}}
             EOT -> null
           - parameterized_subject = "[{{ruleSeverity}}]{{{detectorName}}} {{{readableRule}}} ({{inputs.signal.value}}) on {{{dimensions}}}" -> null
-          - severity              = "Major" -> null
-        }
-      - rule {
-          - description           = "is too low < 80" -> null
-          - detect_label          = "MINOR" -> null
-          - disabled              = false -> null
-          - notifications         = [
-              - "Email,signalfx@doc.null",
-            ] -> null
-          - parameterized_body    = <<~EOT
-                **Alert**:
-                *[{{ruleSeverity}}]{{{detectorName}}} {{{readableRule}}} ({{inputs.signal.value}})*
-                {{#if anomalous}}
-                **Triggered at**:
-                *{{timestamp}}*
-                {{else}}
-                **Cleared at**:
-                *{{timestamp}}*
-                {{/if}}
-                
-                {{#notEmpty dimensions}}
-                **Dimensions**:
-                *{{{dimensions}}}*
-                {{/notEmpty}}
-                
-                {{#if anomalous}}
-                {{#if runbookUrl}}**Runbook**:
-                Go to [this page]({{{runbookUrl}}}) for help and analysis.
-                {{/if}}
-                
-                {{#if tip}}**Tip**:
-                {{{tip}}}
-                {{/if}}
-                {{/if}}
-            EOT -> null
-          - parameterized_subject = "[{{ruleSeverity}}]{{{detectorName}}} {{{readableRule}}} ({{inputs.signal.value}}) on {{{dimensions}}}" -> null
-          - severity              = "Minor" -> null
+          - severity              = "Critical" -> null
         }
       + rule {
-          + description           = "is too low < 80"
-          + detect_label          = "MINOR"
-          + disabled              = true
+          + description           = "is too high > 95"
+          + detect_label          = "CRIT"
+          + disabled              = false
           + notifications         = [
-              + "Email,signalfx@doc.null",
+              + "Email,doc@signalfx.null",
             ]
           + parameterized_body    = <<~EOT
                 **Alert**:
@@ -510,7 +506,7 @@ Terraform will perform the following actions:
                 {{/if}}
             EOT
           + parameterized_subject = "[{{ruleSeverity}}]{{{detectorName}}} {{{readableRule}}} ({{inputs.signal.value}}) on {{{dimensions}}}"
-          + severity              = "Minor"
+          + severity              = "Critical"
         }
     }
 
@@ -522,8 +518,8 @@ Do you want to perform these actions?
 
   Enter a value: yes
 
-module.signalfx-detectors-smart-agent-memcached.signalfx_detector.memcached_hit_ratio: Modifying... [id=Em9lvMRAEAA]
-module.signalfx-detectors-smart-agent-memcached.signalfx_detector.memcached_hit_ratio: Modifications complete after 2s [id=Em9lvMRAEAA]
+module.signalfx-detectors-smart-agent_system-common.signalfx_detector.cpu: Modifying... [id=Em9lvMRAEAA]
+module.signalfx-detectors-smart-agent_system-common.signalfx_detector.cpu: Modifications complete after 2s [id=Em9lvMRAEAA]
 
 Apply complete! Resources: 0 added, 1 changed, 0 destroyed.
 ```
