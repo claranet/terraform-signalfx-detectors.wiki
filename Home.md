@@ -55,8 +55,11 @@ a better monitoring coverage.
 
 ## Where to start?
 
-This wiki aims to bring a conceptual / high level understanding of the project to go further 
-either in usage or in development on this project. 
+This wiki aims to bring a conceptual understanding of the project to go further 
+either in usage or in development on this project. The docs in the repository, 
+especially in the 
+[/docs](https://github.com/claranet/terraform-signalfx-detectors/blob/master/docs) 
+directory aim to bring a more operational knowledge.
 
 For a user who want to take advantages of the existing detectors and test them quickly 
 we recommend to check the [user 
@@ -96,4 +99,4 @@ As a developer, if you want to write advanced detectors that the generator does 
 support or even try to improve and add new features to the project so you should 
 take a look at the _Development__ section of this wiki which describe a module 
 [Structure](Structure) and a detector [Templating](Templating) crucial to make 
-important changes. 
+important changes.
