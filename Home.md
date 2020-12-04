@@ -55,8 +55,8 @@ a better monitoring coverage.
 
 ## Where to start?
 
-This wiki aims to bring a "high level" understanding of the project to go further either 
-in usage or in development on this project. 
+This wiki aims to bring a conceptual / high level understanding of the project to go further 
+either in usage or in development on this project. 
 
 For a user who want to take advantages of the existing detectors and test them quickly 
 we recommend to check the [user 
