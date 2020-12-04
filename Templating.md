@@ -113,7 +113,7 @@ Suppose following values:
 - `rule.description = "is too high > ${var.memory_threshold_critical}"`
 
 The resulted full alert name will be : 
-> [Critical][MyClient][MyStack][Testing] Memory usage limit is too high > 90% (98.00) on {host=myhost}
+> [Critical][MyClient][MyStack][Testing] Memory usage limit is too high > 90% (98.00) on {host=xxx}
 
 The end will depend on the dimensions available on metrics used in signals.
 
@@ -125,7 +125,7 @@ change the filtering behavior on every detectors of the module.
 
 If one of them is defined so it will allow user to define the filters to use to all detectors 
 of the module depending on its own and available 
-[metatadata](https://docs.signalfx.com/en/latest/metrics-metadata/metrics-metadata.html#metrics-metadata).
+[metadata](https://docs.signalfx.com/en/latest/metrics-metadata/metrics-metadata.html#metrics-metadata).
 
 If they are empty so it will apply the default filtering implementation for this module. In 
 general this is based on what we call our default [Tagging convention](Tagging-convention).
@@ -142,7 +142,7 @@ source (or at least, available in general). Else, you have to document this requ
 
 SignalFx does not aggregate by default so detectors evaluate every single active MTS 
 matching a "signal". This is very convenient in general and allow to apply a detector 
-to all reporting resources (depending of the filtering) without ot know the available 
+to all reporting resources (depending of the filtering) without to know the available 
 metadata in advance.
 
 You must use the [aggregation_function](Variables#aggregation_function) 
@@ -204,7 +204,7 @@ Take a load balancer 5xx errors percentage as example:
 
 * In most of the cases, load balancer will continually receive few requests.
 * however in some cases, the traffic be very rare and erratic. For example, in testing environment, 
-we could expect to receive irregular traffic depending on developpers tests.
+we could expect to receive irregular traffic depending on developers tests.
 
 Now, imagine a load balancer receives only one request resulting in 5xx error and no more traffic 
 after that during long time, says one day.

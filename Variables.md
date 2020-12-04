@@ -26,7 +26,7 @@ supported so there exist different variable for each scope which could override 
 of its "higher version" variable. It could be `global`, per `detector` (prefix name with 
 `[id]_`) or per `rule` per detector (prefix name with `[id]_` and suffix it with `_[severity]`.
 - `type` which refer to [terraform type 
-constaints](https://www.terraform.io/docs/configuration/types.html)
+constraints](https://www.terraform.io/docs/configuration/types.html)
 - `description`: a short summary of what it does
 
 

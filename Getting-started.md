@@ -14,7 +14,7 @@
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
 Here is a guide to use detectors from this repository. Keep in mind this collection of 
-detectors is splitted into separate, based on the same model but different, 
+detectors is split into separate, based on the same model but different, 
 [Terraform](https://www.terraform.io/) 
 [modules](https://www.terraform.io/docs/configuration/modules.html) which all use the 
 the [detector](https://registry.terraform.io/providers/splunk-terraform/signalfx/latest/docs/resources/detector) 
@@ -58,7 +58,7 @@ Initializing the backend...
 Initializing provider plugins...
 - Finding splunk-terraform/signalfx versions matching ">= 4.26.4"...
 - Installing splunk-terraform/signalfx v6.1.0...
-- Installed splunk-terraform/signalfx v6.1.0 (signed by a HashiCorp partner, key ID 8B5755E223754FC9)
+- Installed splunk-terraform/signalfx v6.1.0 (signed by a HashiCorp partner, key ID xxx)
 ```
 
 Now you can import as many modules as you want for this stack.
@@ -69,7 +69,7 @@ The implementation of the modules is per `environment` based which is a [common 
 variable](Variables#environment).
 
 Even if you can bypass this logic using a generic value like `global` it is generally 
-recommended to define it from a variable which could be automatically populed by a 
+recommended to define it from a variable which could be automatically set by a 
 [wrapper](https://github.com/claranet/terraform-wrapper/#stack-path):
 
 ```hcl
@@ -87,7 +87,7 @@ instructions to import them. A stack is basically an import of one or multiple m
 of detectors.
 
 You have to understand that one module does not always correspond to one "target" to monitor.
-This is true for a basic use case like `nginx` for example but sometimes it could be splited  
+This is true for a basic use case like `nginx` for example but sometimes it could be split 
 into multiple modules for different known use cases to provide a maximum of flexibility.
 
 Indeed you can compose your monitoring with one, some or all "fragments" available depending 
@@ -299,7 +299,7 @@ Do you want to perform these actions?
   Enter a value: yes
 
 module.signalfx-detectors-smart-agent_system-common.signalfx_detector.cpu: Creating...
-module.signalfx-detectors-smart-agent_system-common.signalfx_detector.cpu: Creation complete after 1s [id=Em9lvMRAEAA]
+module.signalfx-detectors-smart-agent_system-common.signalfx_detector.cpu: Creation complete after 1s [id=xxx]
 
 Apply complete! Resources: 1 added, 0 changed, 0 destroyed.
 ```
@@ -348,7 +348,7 @@ Terraform will perform the following actions:
   # module.signalfx-detectors-smart-agent_system-common.signalfx_detector.cpu will be updated in-place
   ~ resource "signalfx_detector" "cpu" {
         disable_sampling  = false
-        id                = "EoOOHD-AAAA"
+        id                = "xxx"
         max_delay         = 0
         name              = "[doc] System cpu utilization"
       ~ program_text      = <<~EOT
@@ -362,7 +362,7 @@ Terraform will perform the following actions:
         show_event_lines  = false
         teams             = []
         time_range        = 3600
-        url               = "https://app.signalfx.com/#/detector/EoOOHD-AAAA"
+        url               = "https://app.signalfx.com/#/detector/xxx"
 
       - rule {
           - description           = "is too high > 85" -> null
@@ -518,8 +518,8 @@ Do you want to perform these actions?
 
   Enter a value: yes
 
-module.signalfx-detectors-smart-agent_system-common.signalfx_detector.cpu: Modifying... [id=Em9lvMRAEAA]
-module.signalfx-detectors-smart-agent_system-common.signalfx_detector.cpu: Modifications complete after 2s [id=Em9lvMRAEAA]
+module.signalfx-detectors-smart-agent_system-common.signalfx_detector.cpu: Modifying... [id=xxx]
+module.signalfx-detectors-smart-agent_system-common.signalfx_detector.cpu: Modifications complete after 2s [id=xxx]
 
 Apply complete! Resources: 0 added, 1 changed, 0 destroyed.
 ```

@@ -23,7 +23,7 @@ on what it monitors and how serious the alert is.
 
 for high priority alert waking up on call agent 24/7. Notification is sent to dedicated [alerting 
 tool](https://docs.signalfx.com/en/latest/admin-guide/integrate-notifications.html) like 
-[Pagerduty](https://www.pagerduty.com/). 
+[PagerDuty](https://www.pagerduty.com/). 
 
 Often related to availability or saturation of a resource/service.
 

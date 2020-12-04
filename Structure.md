@@ -47,18 +47,19 @@ Every modules belongs to the `/modules` root directory and provide a similar con
 │   ├── variables.tf
 │   └── versions.tf
 └── modules
-    └── [mymodule]
+    └── [xxx]
         ├── common-locals.tf -> ../../common/locals.tf
         ├── common-modules.tf -> ../../common/modules.tf
         ├── common-variables.tf -> ../../common/variables.tf
         ├── common-versions.tf -> ../../common/versions.tf
-        ├── detectors-[mymodule].tf
+        ├── detectors-[xxx].tf
         ├── locals.tf
         ├── outputs.tf
         ├── README.md
         └── variables.tf
 ```
 
+Where `xxx` is the name of the module.
 The `common-` prefixed files provide common content to every modules.
 Other files are specifically written or generated for each module.
 
@@ -71,7 +72,7 @@ from the [Terraform SignalFx
 provider](https://registry.terraform.io/providers/splunk-terraform/signalfx/latest/docs).
 
 The code leverages Terraform 
-[funtions](https://www.terraform.io/docs/configuration/functions.html), 
+[functions](https://www.terraform.io/docs/configuration/functions.html), 
 [expressions](https://www.terraform.io/docs/configuration/expressions.html)
 and 
 [SignalFlow](https://docs.signalfx.com/en/latest/getting-started/concepts/analytics-signalflow.html) 
@@ -147,7 +148,7 @@ not support.
 #### Common
 
 Locals are often used to "share" repetitive code over modules without to have to deal 
-with the complexity of a full submodule (which help to keep the structure as flat as 
+with the complexity of a full sub-module (which help to keep the structure as flat as 
 possible as recommended by HashiCorp).
 
 These locals are defined in the `./common-locals.tf` file which is a symlink to 
@@ -182,7 +183,7 @@ configuration file `readme.yaml`.
 It should contains:
 - a short how to use
 - a list of available detectors
-- the source of metrics it depends to (like theintegration)
+- the source of metrics it depends to (like the integration)
 - a sample configuration example for collection if applicable (like an agent monitor)
 - Free notes on useful information about detectors behaviors or recommendations for 
 configuration (like discovery rules in containerized environment).
@@ -320,7 +321,7 @@ agent.
 Be careful, heartbeat is not always relevant especially for inherently highly 
 volatile resources which could stop to report "normally". For cloud IAAS instances 
 (AWS EC2, GCP GCE, Azure VM) we add filters by default to every heartbeat 
-detectors to prevent alerts coming from downscaled instances in cloud environment.
+detectors to prevent alerts coming from down scaled instances in cloud environment.
 
 Also, you need to choose smartly the dimensions used for its aggregation because 
 every "group" stopping to report data point will raise alert.
@@ -341,7 +342,7 @@ is `apache.can_connect` which:
 Behind the scene, this is a simple check done just before to collect the metrics, 
 you can [check this 
 yourself](https://github.com/DataDog/integrations-core/blob/master/apache/datadog_checks/apache/apache.py#L71) 
-given that the code of integrations is opensource.
+given that the code of integrations is open source.
 
 As you can, see if "status url" responds you will get an `OK` AND every metrics 
 collected after, else a `CRITICAL` without any metrics.
@@ -361,7 +362,7 @@ Datadog service check.
 
 However, heartbeat do not always make sens. For example, check if every single 
 serverless function or container still send metrics would be absurd because 
-disappearing is something "normal" for this kind of dynamic infrastucture.
+disappearing is something "normal" for this kind of dynamic infrastructure.
 
 About dimension to pick for aggregation, it could depends on the granularity of 
 each metric. For example, postgresql monitor collect set of metrics for each 

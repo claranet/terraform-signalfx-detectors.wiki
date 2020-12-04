@@ -140,8 +140,8 @@ explicitly aggregate on another level which make more sense in your environment.
 if you change the aggregation you should probably keep every default dimensions and only add the
 one that are specific to your environment.
 
-A very good example is the [Hearbeat](#Heartbeat) detector which is very sensible at 
-these metadata aggregation which will determine the scope of the healthcheck.
+A very good example is the [Heartbeat](#Heartbeat) detector which is very sensible at 
+these metadata aggregation which will determine the scope of the health check.
 In general, try to define explicitly your own groups thanks to the 
 [aggregation_function](Variables#aggregation_function) [variable](#Variables) to embrace 
 fully your context, especially for heartbeat which could easily create many false alerts 
@@ -151,7 +151,7 @@ More information in [Templating aggregation](Templating#Aggregation) section.
 
 ## Heartbeat
 
-Heartbeat are perfect for monitoring healthcheck, it will fire alert for every group which do 
+Heartbeat are perfect for monitoring health check, it will fire alert for every group which do 
 not report anymore. In general, each module has its own heartbeat which will check the 
 availability of the data source (i.e. does the database respond?).
 
@@ -170,7 +170,7 @@ As you should understand we highly recommend to define an explicit adapted aggre
 for your scenario depending for heartbeat detectors which are little special.
 
 Some useful information about this:
-- vm state are filtered out automatically to support downscaling from gcp, aws and azure.
+- VM state are filtered out automatically to support down scaling from gcp, aws and azure.
 - when a MTS (when no aggregation) or a group of MTS (when aggregation) disappear and 
 lead to heartbeat alert you need to wait 36h to signalfx consider as inactive and stop 
 to raise alert on it. use a [muting 
@@ -259,7 +259,7 @@ for this (it will `disableHostDimensions` as explained above).
 You can add custom dimensions at global level (applied to all monitors) using 
 `globalDimensions` or to the metrics of the related monitor only using `extraDimensions`.
 
-Tis is also possible to fetch dimensions from endpoints discovered by 
+This is also possible to fetch dimensions from endpoints discovered by 
 the [service discovery](https://docs.signalfx.com/en/latest/integrations/agent/auto-discovery.html) 
 using the `extraDimensionsFromEndpoint` parameter.
 
