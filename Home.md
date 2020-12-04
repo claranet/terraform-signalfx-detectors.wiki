@@ -6,6 +6,7 @@
 - [Why](#why)
 - [Limits](#limits)
 - [Where to start?](#where-to-start)
+- [Go further](#go-further)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
@@ -54,16 +55,45 @@ a better monitoring coverage.
 
 ## Where to start?
 
-Check the [Getting started](Getting-started) documentation first, try to import one of 
-the existing module and configure it to suit your needs.
+This wiki aims to bring a "high level" understanding of the project to go further either 
+in usage or in development on this project. 
 
-Then, we recommend to check the other documentations in the __Usage__ section of this wiki, 
-especially the [Guidance](Guidance).
+For a user who want to take advantages of the existing detectors and test them quickly 
+we recommend to check the [user 
+guide](https://github.com/claranet/terraform-signalfx-detectors/blob/master/docs/usage.md) 
+to automatically build a stack ready to deploy with `make stack` command.
+
+In the same way, for a contributor who want propose "common enough" changes you 
+should check the [developer 
+guide](https://github.com/claranet/terraform-signalfx-detectors/blob/master/docs/development.md).
+This will allow to easy remove, add, update detectors or modules to the code base.
+
+## Go further
 
 If you are not satisfied with the way it works or it cannot fit your needs but you 
 are still interesting by the approach and the goal of this project, please open an 
-issue to discuss.
+issue to discuss. But to go further in the usage or development of this project 
+the wiki is the right place!
 
-If you want to go further, use advanced customization features or simply propose a change 
-or contribute yourself, please take a look at the _Development__ section of this wiki which 
-describe a module [Structure](Structure) and a detector [Templating](Templating).
+Keep in mind this project is highly dependent on:
+
+* Terraform tool and its HCL configuration language. To learn this we recommend to 
+begin with the [official learning tutorials](https://learn.hashicorp.com/terraform).
+
+* SignalFx and especially its detector feature and its underlying SignalFlow language.
+To learn this we recommend to begin with this [official 
+documentation](https://dev.splunk.com/observability/docs/detectors/detectors_events_alerts/).
+
+They are critical requirements to use and develop on this project so we suppose you know 
+them a little before to go further.
+
+As a user, if you want to go deeper in the customization of your deployed detectors  
+so you should check the [Guidance](Guidance) documentation. The [Getting 
+started](Getting-started) is optional; it show how to do manually what `make stack` 
+does automatically.
+
+As a developer, if you want to write advanced detectors that the generator does not 
+support or even try to improve and add new features to the project so you should 
+take a look at the _Development__ section of this wiki which describe a module 
+[Structure](Structure) and a detector [Templating](Templating) crucial to make 
+important changes. 
