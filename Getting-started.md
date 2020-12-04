@@ -186,7 +186,7 @@ module "signalfx-detectors-smart-agent_system-common" {
 }
 ```
 
-Please see the [notification binding](Notification-binding) for more information on how to 
+Please see the [notification binding](Notifications-binding) for more information on how to 
 configure notifications for each severity.
 
 At this stage you already should be able to deploy every detectors of your module 
