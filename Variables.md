@@ -13,6 +13,8 @@
 - [`threshold`](#threshold)
 - [`lasting_duration_seconds`](#lasting_duration_seconds)
 - [`at_least_percentage`](#at_least_percentage)
+- [`runbook_url`](#runbook_url)
+- [`tip`](#tip)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
@@ -141,6 +143,26 @@ __scopes__: `detector`
 __description__: Percentage of lasting that conditions must be true before raising alert (>= 0.0 and <= 1.0)
 
 __type__: `number`
+
+__required__: `false`
+
+__scopes__: `detector`
+
+## `runbook_url`
+
+__description__: URL like SignalFx dashboard or wiki page which can help to troubleshoot the incident cause
+
+__type__: `string`
+
+__required__: `false`
+
+__scopes__: `global`, `detector`
+
+## `tip`
+
+__description__: Suggested first course of action or any note useful for incident handling
+
+__type__: `string`
 
 __required__: `false`
 
