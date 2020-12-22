@@ -145,4 +145,3 @@ __type__: `number`
 __required__: `false`
 
 __scopes__: `detector`
-}
