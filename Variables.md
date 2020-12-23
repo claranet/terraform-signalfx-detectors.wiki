@@ -15,6 +15,7 @@
 - [`at_least_percentage`](#at_least_percentage)
 - [`runbook_url`](#runbook_url)
 - [`tip`](#tip)
+- [`authorized_writer_teams`](#authorized_writer_teams)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
@@ -167,3 +168,13 @@ __type__: `string`
 __required__: `false`
 
 __scopes__: `detector`
+
+## `authorized_writer_teams`
+
+__description__: List of teams IDs authorized to edit the detector. All admins are able to edit and must not be added to this. Be careful, if a list is defined so a long lived org token will not work anymore to apply. It will require a short lived user token from an authorized user (or an admin).
+
+__type__: `string`
+
+__required__: `false`
+
+__scopes__: `global`
