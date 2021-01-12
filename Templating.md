@@ -107,7 +107,7 @@ Suppose following values:
 - `id` of the detector is `memory` (used to prefix [variables](Variables) names)
 - `environment = "Testing"`
 - `severity = "Critical"`
-- `prefixes` = `["MyClient", "MyStack"]`
+- `prefixes = ["MyClient", "MyStack"]`
 - `threshold = 90`
 - `name = format("%s %s", local.detector_name_prefix, "Memory usage")`
 - `rule.description = "is too high > ${var.memory_threshold_critical}"`
