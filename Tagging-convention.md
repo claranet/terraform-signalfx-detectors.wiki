@@ -15,14 +15,41 @@
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
-The tagging convention is an opinionated choices of information to use to filter the detectors.
-Information come from SignalFx 
-[Metadata](https://docs.signalfx.com/en/latest/metrics-metadata/metrics-metadata.html#metrics-metadata)
-available depending of the metrics and its source.
+The tagging is a practice that allow to bring context and detailed information to further describe 
+the resource on which it is attached.
+The name (tags, dimensions, metadata, labels ..) could change depending on the tool but the goal 
+remains always the same.
 
-It is often used as base to determine the default filtering strategy for modules of detectors.
+These tags are very common in the cloudnative (very dynamic) world and they could be useful for many things:
+- identify, list, explore and discover resources
+- compliance checks
+- bulk automation
+- define billing target
+- set the scope of responsibility (which team, which oncall level ..)
+- ... 
+
+Some of these tags are often used so well that they become common to all of our projects.
+That is when it represents a convention on which we can base to apply rule sets for different purpose.
+
+In SignalFx this is called 
+[Metadata](https://docs.signalfx.com/en/latest/metrics-metadata/metrics-metadata.html#metrics-metadata)
+and they are often automatically synced from the source of metrics (like AWS tags, GCP labels ...).
 
 ## Convention
+
+On monitoring area, these tags are especially useful to determine the scope of each alert.
+This is even more true for next gen monitoring tools like SignalFx which monitor dynamic and high 
+cardinality resources (like containers).
+
+SignalFx provides rich [filtering](https://dev.splunk.com/observability/docs/signalflow/functions/filter_function/) 
+capabilities based on these tags (metadata) to make it possible to apply a detector to a specific set of resources 
+and customize its behavior depending on their constraints.
+
+This project brings pre-configured detectors which are filtered by default following a tagging convention 
+suited to monitored metrics and resources.
+This default filtering policy is highly opinionated and you can:
+- either add required tags to your resources (aws, gcp, azure, smart agent..) to match it
+- or decide to override this default filtering by a specific one more suited to your existing tagging convention
 
 ### Environment name
 
@@ -56,24 +83,26 @@ environments we also often want different configuration like notifications recip
 * define and delimit the scope of alerting on specific resources (i.e. apply detectors only on 
 set of resources in the same account for multi parties or teams usage.
 
-* both `env` and `sfx_monitored` represent the general convention but it default filtering could 
+* both `env` and `sfx_monitored` represent the general policy but the default filtering could 
 change per module for multiple factors. For example, GCP managed services labels are not synced 
 as dimensions into SignalFx which make impossible to use `gcp_label_env` as we did for 
 `aws_tag_env` and so we use the `project_id` dimension instead.
 
-## Dimensions
-
-This tagging convention uses 
-[dimensions](https://docs.signalfx.com/en/latest/metrics-metadata/metrics-metadata.html#dimensions) 
-as metadata for filtering.
-
-If values should be the same no matter the source of metrics, its key could depend on this.
+## Implementation
 
 ### Agent
 
 Dimensions are free in the agent except some very specific ones like `host`.
 So the keys are simply `env` for [environment name](#Environment-name) and `sfx_monitored` for 
 [monitored flag](#Monitored-flag).
+
+It is recommended to configure these dimensions on the agent at global level:
+
+```yaml
+globalDimensions:
+  sfx_monitored: true
+  env: myEnv
+``` 
 
 ### Cloud providers
 
