@@ -60,20 +60,31 @@ The key used could depends on the source and its metadata but should end by `env
 
 ### Monitored flag
 
-It will limit the resources on which detectors apply or not. 
+It will limit the resources on which detectors apply or not so you see this tag as an "alerting" filter.
 
-Indeed, even for a production environment we do not always want to monitor all available resources.
-Sometimes we want to collect metrics for some resources but not alert on.
+Indeed, even for a production environment we sometimes want to collect resources metrics but do not alert 
+on them.
 
-This is the goal of this tag; by default detectors only apply to resources where this tag exists 
-and is `true`.
+We use this tag as convention in the filtering policy of detectors modules to perform sort of 
+"whitelisting" resources policy for alerting by default.
 
-If you use Infrastructure as Code so you can dynamically change the "monitoring status" of a 
-resource simply updating its tag value. For example, when automated, the CD could automatically 
-change the value to `false` at the start of the deployment and restore to `true` at the end.
-This will avoid alerts due to deployment known as causing short downtime. 
+This is not mandatory while you can set a custom filtering when you import detectors modules and 
+sometimes we cannot change or update tags on infrastructure side (like AWS EC2 instances).
 
-This way could be easier to automate than setup setup muting rules.
+Out of this main purpose this tag could be used to achieve other rules depending on your needs like:
+- to automatically add resources to monitoring without to change monitoring configuration. Only have, 
+to add this tag to your infrastructure resource when it is ready. This logic could be applied to other 
+optional tags for a richer tagging convention like the on call level (BH/NBH), the reponsible team ...
+Each case will have its detector with the corresponding filters. Put the right tags on your resource 
+to see the right detector to apply on it.
+- to filter cloud VMs metrics collection and prevent over billing (see [this 
+module](https://github.com/claranet/terraform-signalfx-integrations/blob/master/cloud/aws/variables.tf#L74) 
+as example.
+- to list all monitored resources from the SignalFx (or from original sources like the AWS account).
+- to easily add/remove a resource to the alerting scope (similar to a muting rule). For example, 
+the CD could automatically change the value to `false` at the start of the deployment and restore it 
+to `true` at the end (and as fallback in case of error), this will avoid alerts due to deployment 
+known as causing short downtime.
 
 ## Goal
 
