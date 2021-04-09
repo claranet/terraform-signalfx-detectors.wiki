@@ -150,8 +150,6 @@ So keys should be `gcp_label_env` for [environment name](#Environment-name) and 
 for [monitored flag](#Monitored-flag). Sadly, SignalFx supports only 2 services for labels syncing: 
 Spanner and Storage bucket.
 
-Indeed, even GCE instances do not see their labels synced to SignalFx which make the default 
-tagging convention and its usual filtering impossible to follow.
+For GCE instances we have a workaround using GCP metadata instead of label so we can use `gcp_metadata_sfx_env` and `gcp_metadata_sfx_monitored`: https://github.com/claranet/terraform-signalfx-detectors/blob/master/modules/integration_gcp-compute-engine/modules.tf#L4.
 
-This is why, we only use `project_id` dimension as default filtering waiting for SignalFx to 
-support labels to major managed services.
+But it is not possible to follow the tagging convention and its usual filtering policy for other services while SignalFx does not sync lables. This is why, we only use `project_id` dimension as default filtering for now.
