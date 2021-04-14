@@ -11,7 +11,7 @@
 - [`aggregation_function`](#aggregation_function)
 - [`transformation_function`](#transformation_function)
 - [`threshold`](#threshold)
-- [`lasting_duration_seconds` DEPRECATED](#lasting_duration_seconds_DEPRECATED)
+- [`lasting_duration_seconds` DEPRECATED](#lasting_duration_seconds-deprecated)
 - [`lasting_duration`](#lasting_duration)
 - [`at_least_percentage`](#at_least_percentage)
 - [`runbook_url`](#runbook_url)
