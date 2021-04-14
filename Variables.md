@@ -11,11 +11,13 @@
 - [`aggregation_function`](#aggregation_function)
 - [`transformation_function`](#transformation_function)
 - [`threshold`](#threshold)
-- [`lasting_duration_seconds`](#lasting_duration_seconds)
+- [`lasting_duration_seconds` DEPRECATED](#lasting_duration_seconds_DEPRECATED)
+- [`lasting_duration`](#lasting_duration)
 - [`at_least_percentage`](#at_least_percentage)
 - [`runbook_url`](#runbook_url)
 - [`tip`](#tip)
 - [`authorized_writer_teams`](#authorized_writer_teams)
+- [`teams`](#teams)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
@@ -129,15 +131,26 @@ __required__: `false`
 
 __scopes__: `rule`
 
-## `lasting_duration_seconds`
+## `lasting_duration_seconds` DEPRECATED
 
-__description__: Minimum duration that conditions must be true before raising alert (in seconds)
+__description__: Use `lasting_duration` instead which allow define time unit and is per `rule` scope only
 
 __type__: `number`
 
 __required__: `false`
 
 __scopes__: `detector`
+
+
+## `lasting_duration` 
+
+__description__: Minimum duration that conditions must be true before raising alert
+
+__type__: `string`
+
+__required__: `false`
+
+__scopes__: `rule`
 
 ## `at_least_percentage`
 
@@ -147,7 +160,7 @@ __type__: `number`
 
 __required__: `false`
 
-__scopes__: `detector`
+__scopes__: `rule` (DEPRECATED: `detector`)
 
 ## `runbook_url`
 
@@ -173,7 +186,17 @@ __scopes__: `detector`
 
 __description__: List of teams IDs authorized to edit the detector. All admins are able to edit and must not be added to this. Be careful, if a list is defined so a long lived org token will not work anymore to apply. It will require a short lived user token from an authorized user (or an admin).
 
-__type__: `string`
+__type__: `list(string)`
+
+__required__: `false`
+
+__scopes__: `global`
+
+## `teams`
+
+__description__: List of teams IDs to associate the detector to. Be careful, you can also want to add this team as notification recipient also
+
+__type__: `list(string)`
 
 __required__: `false`
 
