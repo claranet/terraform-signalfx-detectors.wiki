@@ -11,7 +11,7 @@
 - [`aggregation_function`](#aggregation_function)
 - [`transformation_function`](#transformation_function)
 - [`threshold`](#threshold)
-- [`lasting_duration_seconds` DEPRECATED](#lasting_duration_seconds-deprecated)
+- [`lasting_duration_seconds` _DEPRECATED_](#lasting_duration_seconds-deprecated)
 - [`lasting_duration`](#lasting_duration)
 - [`at_least_percentage`](#at_least_percentage)
 - [`runbook_url`](#runbook_url)
@@ -131,7 +131,7 @@ __required__: `false`
 
 __scopes__: `rule`
 
-## `lasting_duration_seconds` DEPRECATED
+## `lasting_duration_seconds` _DEPRECATED_
 
 __description__: Use `lasting_duration` instead which allow define time unit and is per `rule` scope only
 
