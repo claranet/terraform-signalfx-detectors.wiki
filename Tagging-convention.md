@@ -78,8 +78,8 @@ optional tags for a richer tagging convention like the on call level (BH/NBH), t
 Each case will have its detector with the corresponding filters. Put the right tags on your resource 
 to see the right detector to apply on it.
 - to filter cloud VMs metrics collection and prevent over billing (see [this 
-module](https://github.com/claranet/terraform-signalfx-integrations/blob/master/cloud/aws/variables.tf#L74) 
-as example.
+module](https://github.com/claranet/terraform-signalfx-integrations/blob/v0.4.1/cloud/aws/variables.tf#L95) 
+as example).
 - to list all monitored resources from the SignalFx (or from original sources like the AWS account).
 - to easily add/remove a resource to the alerting scope (similar to a muting rule). For example, 
 the CD could automatically change the value to `false` at the start of the deployment and restore it 
