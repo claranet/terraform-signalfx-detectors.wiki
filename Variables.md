@@ -93,7 +93,7 @@ __scopes__: `global`
 
 ## `disabled`
 
-__description__:"Disable all detectors in this module"
+__description__:"Disable alerting rules. The global variable allowing to disabling all detectors of a module is `detectors_disabled`."
 
 __type__: `bool`
 
