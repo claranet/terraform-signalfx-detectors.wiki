@@ -5,6 +5,7 @@
 - [`environment`](#environment)
 - [`notifications`](#notifications)
 - [`prefixes`](#prefixes)
+- [`filter_defaults`](#filter_defaults)
 - [`filter_custom_includes`](#filter_custom_includes)
 - [`filter_custom_excludes`](#filter_custom_excludes)
 - [`disabled`](#disabled)
@@ -68,6 +69,16 @@ __description__: Prefixes list to prepend between brackets on every monitors nam
 __type__: `list`
 
 __required__: `true`
+
+__scopes__: `global`
+
+## `filter_defaults`
+
+__description__: Override the default filtering convention without needing to use custom filtering.
+
+__type__: `string`
+
+__required__: `false`
 
 __scopes__: `global`
 
