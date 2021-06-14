@@ -172,7 +172,7 @@ for your scenario depending for heartbeat detectors which are little special.
 Some useful information about this:
 - VM state are filtered out automatically to support down scaling from gcp, aws and azure.
 - when a MTS (when no aggregation) or a group of MTS (when aggregation) disappear and 
-lead to heartbeat alert you need to wait 36h to signalfx consider as inactive and stop 
+lead to heartbeat alert you need to wait 25h to signalfx consider as inactive and stop 
 to raise alert on it. use a [muting 
 rules](https://docs.signalfx.com/en/latest/detect-alert/mute-notifications.html) during 
 this time.
