@@ -53,25 +53,34 @@ configure a fine grained monitoring using [filtering](#Filtering) and
 
 ## Filtering
 
-All modules implement a filtering strategy common to all their detectors based on `metadata`.
-The default behavior is to apply the [tagging convention](Tagging-convention) corresponding 
-to the module and its source.
+All modules implement a filtering strategy common to all their detectors based on `metadata`
+present on the related metrics used for detection.
 
-The "per environment" oriented filtering by default on a specific allows the user to 
-import multiple times the module for as many env as he likes.
-If this convention can not be applied to some modules it must be explained in their README.md.
+In general we try to apply filters following the [tagging convention](Tagging-convention)
+corresponding to source of the module. In this case, filters are defined in `common-filters.tf`
+file in this module which is a symlink to file common for every modules with this source.
+
+If the tagging convention cannot be followed for any reason (e.g. metadata not synced) so
+we use by default a filtering policy which make sens for this module but does not follow
+the common tagging convention. In this case, filters are defined in `filters.tf` file in
+this module.
+
+The "per environment" oriented filtering policy and its relation tagging convention allows
+the user to import multiple times the module for as many environment as he has.
 
 To use this convention you do not have anything to configure at the detector level but you will 
-need to add dimensions to your metrics to match the detectors filters.
+need to add metadata (that should be dimensions) to your metrics to match the detectors filters.
 For example, add the `env` dimension to your data source, using `globalDimensions` on the 
 SignalFx Smart Agent or add it as `tag` on an AWS service.
 
-However, this default convention could not fit your requirements and you can override it using 
-[filter_custom_includes](Variables#filter_custom_includes) and 
-[filter_custom_excludes](Variables#filter_custom_excludes) [variables](#Variables) and 
-specify your own filtering policy (or nothing) so feel free to change that.
+However, this default convention could not fit your requirements and you can override it by using 
+the [filtering_custom](Variables#filtering_custom) variable and specify your own filtering policy
+(or nothing) [based on signalflow capabilities](https://dev.splunk.com/observability/docs/signalflow/functions/filter_function/).
+It is also possible to keep the default filtering policy appending your own filters
+to it separated by the `and` logical operator by setting the [filtering_custom](Variables#filtering_append)
+to `true` which will enable the append mode.
 
-More information in the [Templating filtering](Templating#Filtering) section.
+Behind the hood, each module use the [internal filtering module](https://github.com/claranet/terraform-signalfx-detectors/tree/master/modules/internal_filtering). More information in the [Templating filtering](Templating#Filtering) section.
 
 ### Multiple instances
 
