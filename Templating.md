@@ -119,21 +119,24 @@ The end will depend on the dimensions available on metrics used in signals.
 
 ## Filtering
 
-The [filter_custom_includes](Variables#filter_custom_includes) and 
-[filter_custom_excludes](Variables#filter_custom_excludes) [variables](#Variables) allow to 
-change the filtering behavior on every detectors of the module. 
+The [filtering_custom](Variables#filtering_custom) variable allows to 
+change the filtering behavior on every detectors of the module.
 
-If one of them is defined so it will allow user to define the filters to use to all detectors 
-of the module depending on its own and available 
+If not defined (default is `null`), the default filtering policy for the module is used.
+If defined to `""` empty string, so there is no filtering policy applied at all.
+If defined to a [signalflow filtering string](https://dev.splunk.com/observability/docs/signalflow/functions/filter_function/)
+so it will be applied in place of the default filtering policy.
+Finally, if a string is defined in addition to [filtering_append](Variables#filtering_append)
+set to `true` so both the default filtering policy (based on the [Tagging convention](Tagging-convention))
+and the custom filters will be used separated by the `and` logical operator.
+
+No matter what kind of filters are applied, the underlying metrics must have related
 [metadata](https://docs.signalfx.com/en/latest/metrics-metadata/metrics-metadata.html#metrics-metadata).
 
-If they are empty so it will apply the default filtering implementation for this module. In 
-general this is based on what we call our default [Tagging convention](Tagging-convention).
+You have to import the common [internal filtering](https://github.com/claranet/terraform-signalfx-detectors/tree/master/modules/internal_filtering)
+module and use its output as filters in every detectors implemented for your module to support this mechanism.
 
-You have to import the common `filter-tags` module and use its output as filters in every 
-detectors implemented. 
-
-However, you still can add mandatory filters for each detector directly into the code in 
+However, you still can add other filters specific to each detector directly into the code in 
 addition to this mandatory one but you should rely only of metadata provided by the data 
 source (or at least, available in general). Else, you have to document this required 
 "custom" dimension in the local module README.md.
