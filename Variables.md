@@ -5,9 +5,8 @@
 - [`environment`](#environment)
 - [`notifications`](#notifications)
 - [`prefixes`](#prefixes)
-- [`filter_defaults`](#filter_defaults)
-- [`filter_custom_includes`](#filter_custom_includes)
-- [`filter_custom_excludes`](#filter_custom_excludes)
+- [`filtering_custom`](#filtering_custom)
+- [`filtering_append`](#filtering_append)
 - [`disabled`](#disabled)
 - [`aggregation_function`](#aggregation_function)
 - [`transformation_function`](#transformation_function)
@@ -72,9 +71,9 @@ __required__: `true`
 
 __scopes__: `global`
 
-## `filter_defaults`
+## `filtering_custom`
 
-__description__: Override the default filtering convention without needing to use custom filtering.
+__description__: Filters as SignalFlow string to either replace or append to default filtering convention which is the only one used if not defined
 
 __type__: `string`
 
@@ -82,23 +81,13 @@ __required__: `false`
 
 __scopes__: `global`
 
-## `filter_custom_includes`
+## `filtering_append`
 
-__description__:"List of tags to include when custom filtering is used"
+__description__: If true, the `filtering_custom` string will be appended to the default filtering convention instead of fully replace it
 
-__type__: `list`
+__type__: `bool`
 
-__required__: `true`
-
-__scopes__: `global`
-
-## `filter_custom_excludes`
-
-__description__:"List of tags to exclude when custom filtering is used"
-
-__type__: `list`
-
-__required__: `true`
+__required__: `false`
 
 __scopes__: `global`
 
