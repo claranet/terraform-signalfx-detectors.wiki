@@ -3,6 +3,7 @@
 :link: **Contents**
 
 - [Model](#model)
+- [Examples](#examples)
 - [Filtering](#filtering)
   - [Multiple instances](#Multiple-instances)
 - [Aggregation](#aggregation)
@@ -50,6 +51,11 @@ but also very useful to use existing ones and configure them properly.
 Also, please add as many metadata as you can on your metrics, this will allow you to 
 configure a fine grained monitoring using [filtering](#Filtering) and 
 [aggregation](#Aggregation) capabilities to adapt your detectors behavior for each goal.
+
+## Examples
+
+All crucial and opinionated concepts will be detailed in the sections below but if you want
+to jump to the shorter and more concrete usage you can learn by [examples](https://github.com/claranet/terraform-signalfx-detectors/tree/master/examples).
 
 ## Filtering
 
@@ -124,6 +130,8 @@ module "signalfx-detectors-smart-agent-system-common-high-load" {
 }
 
 ```
+
+More examples available in [usage example](https://github.com/claranet/terraform-signalfx-detectors/tree/master/examples/usage/multi-instantiation).
 
 ## Aggregation
 
