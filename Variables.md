@@ -18,6 +18,8 @@
 - [`tip`](#tip)
 - [`authorized_writer_teams`](#authorized_writer_teams)
 - [`teams`](#teams)
+- [`message_body`](#message_body)
+- [`message_subject`](#message_subject)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
@@ -195,6 +197,36 @@ __scopes__: `global`
 ## `teams`
 
 __description__: List of teams IDs to associate the detector to. Be careful, you can also want to add this team as notification recipient also
+
+__type__: `list(string)`
+
+__required__: `false`
+
+__scopes__: `global`
+
+## `message_body`
+
+__description__: Allows the user to define his own body [message template](https://docs.signalfx.com/en/latest/detect-alert/set-up-detectors.html#condition-variables) to any value. By default set to `""` empty string it will use our [internal template](https://github.com/claranet/terraform-signalfx-detectors/blob/master/common/module/locals.tf). Set it to `null` to use the default template from SignalFx (it works only if subject is also set to `null`).
+
+__type__: `string`
+
+__required__: `false`
+
+__scopes__: `global`
+
+## `message_subject`
+
+__description__: Allows the user to define his own subject [message template](https://docs.signalfx.com/en/latest/detect-alert/set-up-detectors.html#condition-variables) to any value. By default set to `""` empty string it will use our [internal template](https://github.com/claranet/terraform-signalfx-detectors/blob/master/common/module/locals.tf). Set it to `null` to use the default template from SignalFx (it works only if body is also set to `null`).
+
+__type__: `string`
+
+__required__: `false`
+
+__scopes__: `global`
+
+## `extra_tags`
+
+__description__: List of tags to append to the default ones automatically added from module for context purpose. For now, they are only usable from the API to find and filter detectors
 
 __type__: `list(string)`
 
