@@ -88,50 +88,34 @@ to `true` which will enable the append mode.
 
 Behind the hood, each module use the [internal filtering module](https://github.com/claranet/terraform-signalfx-detectors/tree/master/modules/internal_filtering). More information in the [Templating filtering](Templating#Filtering) section.
 
-### Multiple instances
+### Multi instantiation
 
 You can also use these variables to import multiple times the same module with different 
-filtering policy to match different resources (i.e. import and filter per `host`, 
-this will duplicate detector like the `Nagios` approach).
+filtering policy to match different resources and apply different detectors configurations
+for each one.
 
-In general, we prefer to enjoy the "automatic discovery" capability (i.e. like `Prometheus`) but 
+It can be useful to import and filter per single resource, this will duplicate the detectors like the `Nagios` approach does per host and allow you to define different configuration (like thresholds) per single resource
+
+That said, in general, we prefer to enjoy the "automatic discovery" capability (i.e. like `Prometheus`) but 
 it could be useful to apply fine grained configuration of the detectors to different resources.
 
+So another way can be to:
+- deploy the module once to apply to all resources except a blacklist
+- then deploy again for each element of the blacklist to set different specific configurations
+
+To do that, you will have to take advantage of the `filtering_custom` variable (and optionally
+the `filtering_append` mode if you want to keep default filtering policy) to apply each
+instance of the module to different sets of resources.
+
+The crucial things to check are that:
+- the sum of all your instances of the module cover all your resources you want to monitor
+- a same resource is not monitored by multiple instances or this could lead to duplicated alerts
+
 When importing multiple times the same module it is recommended to use the 
-[prefixes](Variables#prefixes) [variables](Variables).
+[prefixes](Variables#prefixes) [variables](Variables) to append the goal of each instance in
+its detectors names.
 
-Here is an example which:
-- use the system module 2 times, one with higher threshold for a specific host and the other one with default threshold for all others hosts respecting the default tagging convention.
-- import once the module with default filtering in `filter_custom_includes` but excluding the host `with_different_threshold`.
-- import a second time but this time only filters on host `with_different_threshold`.
-
-```hcl
-module "signalfx-detectors-smart-agent-system-common" {
-  source = "../../modules/smart-agent_system-common"
-
-  environment   = var.environment
-  notifications = local.notifications
-
-  filter_custom_includes = [format("env:%s", var.environment), "sfx_monitored:true"]
-  filter_custom_excludes = ["host:with_different_threshold"]
-}
-
-module "signalfx-detectors-smart-agent-system-common-high-load" {
-  source = "../../modules/smart-agent_system-common"
-
-  environment   = var.environment
-  notifications = local.notifications
-
-  prefixes               = ["LOADED"]
-  filter_custom_includes = ["host:with_different_threshold"]
-
-  load_threshold_critical = 6
-  load_threshold_major    = 3
-}
-
-```
-
-More examples available in [usage example](https://github.com/claranet/terraform-signalfx-detectors/tree/master/examples/usage/multi-instantiation).
+Examples available in [usage example](https://github.com/claranet/terraform-signalfx-detectors/tree/master/examples/usage/multi-instantiation.tf).
 
 ## Aggregation
 
