@@ -5,7 +5,7 @@
 - [Model](#model)
 - [Examples](#examples)
 - [Filtering](#filtering)
-  - [Multiple instances](#Multiple-instances)
+  - [Multi instantiation](#Multiple-instances)
 - [Aggregation](#aggregation)
 - [Heartbeat](#heartbeat)
 - [Notifications](#notifications)
