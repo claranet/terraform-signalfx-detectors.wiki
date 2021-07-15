@@ -36,9 +36,11 @@ That said, it is crucial to, at least, understand some basic concepts which are 
 * filtering a subset of MTS from a metric based signal is possible using the [filter function](https://dev.splunk.com/observability/docs/signalflow/functions/filter_function/) based on these metadata. It can be useful for example to be alerted only on a specific host, or split alerting per team ...
 * the aggregation function allows to "reduce" multiple MTS to one value grouping them using metadata (e.g. for disk space metric available per device per host, "mean(by=['host'])" will calculate the average of all disk spaces of each host).
 * transformation function allows to "reduce" one MTS of datapoints on a timeframe (e.g. 5m) into one value (e.g. for MTS with three values (5,2,8) on the last 5mn, "mean(over='5m')" will result into one value of 5).
-* the source of data will determine the reporting criteria and its interval (which lead to a specific resolution when available in SignalFx) but also the "default" available dimensions 
+* the source of data will determine the reporting criteria and its interval (which lead to a specific resolution when available in SignalFx) but also the "default" available dimensions (e.g. every metrics from `aws` will all have some dimensions in common like `aws_account_id`.).
 * the resolution of the underlying data of a detector will determine its resolution and determine the number of datapoints expected for a timeframe. For example, a timeframe of 5mn for data with resolution of 1m will expect 5 datapoints
 * extrapolation policy or [fill function](https://developers.signalfx.com/signalflow_analytics/methods/fill_stream_method.html) allow to replace the absence of data by a specific value. depending on the resolution, if a datapoint is expected but not found this will apply the configured value instead of NULL.
+
+---
 
 **You must create a detector only when the data are already available !**
 
@@ -46,19 +48,7 @@ Else, the detector job resolution will be set to the fallback value of 1s and no
 
 If you created a detector before the data flow coming, you can either recreate it or simply edit its signalflow and save it to update the detector job (and its resolution).
 
-Metadata available on metrics mainly come from the data source they come from. For example, 
-every metrics from `aws` will all have some dimensions in common like `aws_account_id`.
-
-This also determine how data are reported. If AWS do not report data if there is 
-no "change" (i.e. no traffic on ELB), the SignalFx Smart Agent for example will always send its 
-metrics at regular interval. In the same way, agent metrics are real time but cloud 
-integrations add a delay to collect metrics.
-
-So the data source and the metadata are crucial to create fine detectors in this repository 
-but also very useful to use existing ones and configure them properly.
-Also, please add as many metadata as you can on your metrics, this will allow you to 
-configure a fine grained monitoring using [filtering](#Filtering) and 
-[aggregation](#Aggregation) capabilities to adapt your detectors behavior for each goal.
+---
 
 ## Examples
 
