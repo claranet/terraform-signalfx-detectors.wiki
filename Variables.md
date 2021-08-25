@@ -79,7 +79,7 @@ __description__: Filters as SignalFlow string to either replace or append to def
 
 __type__: `string`
 
-__required__: `false`
+__required__: `true`
 
 __scopes__: `global`
 
@@ -89,7 +89,7 @@ __description__: If true, the `filtering_custom` string will be appended to the 
 
 __type__: `bool`
 
-__required__: `false`
+__required__: `true`
 
 __scopes__: `global`
 
@@ -129,7 +129,7 @@ __description__: [severity] threshold for [id] detector"
 
 __type__: `number`
 
-__required__: `false`
+__required__: `true`
 
 __scopes__: `rule`
 
@@ -150,7 +150,7 @@ __description__: Minimum duration that conditions must be true before raising al
 
 __type__: `string`
 
-__required__: `false`
+__required__: `true`
 
 __scopes__: `rule`
 
@@ -160,7 +160,7 @@ __description__: Percentage of lasting that conditions must be true before raisi
 
 __type__: `number`
 
-__required__: `false`
+__required__: `true`
 
 __scopes__: `rule` (DEPRECATED: `detector`)
 
@@ -170,7 +170,7 @@ __description__: URL like SignalFx dashboard or wiki page which can help to trou
 
 __type__: `string`
 
-__required__: `false`
+__required__: `true`
 
 __scopes__: `global`, `detector`
 
@@ -180,7 +180,7 @@ __description__: Suggested first course of action or any note useful for inciden
 
 __type__: `string`
 
-__required__: `false`
+__required__: `true`
 
 __scopes__: `detector`
 
@@ -190,7 +190,7 @@ __description__: List of teams IDs authorized to edit the detector. All admins a
 
 __type__: `list(string)`
 
-__required__: `false`
+__required__: `true`
 
 __scopes__: `global`
 
@@ -200,7 +200,7 @@ __description__: List of teams IDs to associate the detector to. Be careful, you
 
 __type__: `list(string)`
 
-__required__: `false`
+__required__: `true`
 
 __scopes__: `global`
 
@@ -210,7 +210,7 @@ __description__: Allows the user to define his own body [message template](https
 
 __type__: `string`
 
-__required__: `false`
+__required__: `true`
 
 __scopes__: `global`
 
@@ -220,7 +220,7 @@ __description__: Allows the user to define his own subject [message template](ht
 
 __type__: `string`
 
-__required__: `false`
+__required__: `true`
 
 __scopes__: `global`
 
@@ -230,6 +230,6 @@ __description__: List of tags to append to the default ones automatically added 
 
 __type__: `list(string)`
 
-__required__: `false`
+__required__: `true`
 
 __scopes__: `global`
