@@ -20,6 +20,8 @@
 - [`teams`](#teams)
 - [`message_body`](#message_body)
 - [`message_subject`](#message_subject)
+- [`extra_tags`](#extra_tags)
+- [`max_delay`](#max_delay)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
@@ -233,3 +235,13 @@ __type__: `list(string)`
 __required__: `true`
 
 __scopes__: `global`
+
+## `max_delay`
+
+__description__: Allows the user to enforce a specific max delay for the detector. See [the official documentation](https://docs.splunk.com/Observability/alerts-detectors-notifications/detector-options.html#max-delay) for more information about delayed datapoints. It can be set to either `0` or `null` to let SignalFx determine the minimum value dynamically. By default, it is null except for heartbeat based detectors where `900` is used to force evaluation to wait for any required properties.
+
+__type__: `number`
+
+__required__: `false`
+
+__scopes__: `detector`
