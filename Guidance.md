@@ -169,7 +169,7 @@ As you should understand we highly recommend to define an explicit adapted aggre
 for your scenario depending for heartbeat detectors which are little special.
 
 Some useful information about this:
-- VM state are filtered out automatically to support down scaling from gcp, aws and azure.
+- VM state are filtered out automatically to support down scaling from gcp, aws and azure and `max_delay` is set to `900` by default to give the detector the time to sync related properties from cloud integration. This can lead to an addition delay before alert so you should override it to `0` or `null` for any not cloud based infrastructure to keep it as reactive as possible.
 - when a MTS (when no aggregation) or a group of MTS (when aggregation) disappear and 
 lead to heartbeat alert you need to wait 25h to signalfx consider as inactive and stop 
 to raise alert on it. use a [muting 
