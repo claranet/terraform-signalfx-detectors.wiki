@@ -6,7 +6,10 @@
 - [Examples](#examples)
 - [Filtering](#filtering)
   - [Multi instantiation](#Multi-instantiation)
+- [Delay](#delay)
 - [Aggregation](#aggregation)
+  - [Lasting](#lasting)
+  - [Transformation](#transformation)
 - [Heartbeat](#heartbeat)
 - [Notifications](#notifications)
 - [Agent configuration](#agent-configuration)
@@ -114,6 +117,27 @@ When importing multiple times the same module it is recommended to use the
 its detectors names.
 
 Examples available in [usage example](https://github.com/claranet/terraform-signalfx-detectors/tree/master/examples/usage/multi-instantiation.tf).
+
+## Delay
+
+There are 2 ways to configure a delay on detection condition before to raise alert:
+- using the [lasting function](https://dev.splunk.com/observability/docs/signalflow/functions/lasting_function/)
+- playing with `transformation` function and the comparator of the condition.
+
+### Lasting
+
+Lasting is a dedicated function which allows to determine the duration how long the `when()` expression must be true before to raise alert.
+
+This will not change the value of the chart/detector it applies on. Indeed, you could see some anomalous values for your data and no alert while it is not persisted long enough to match your lasting timeframe.
+
+### Transformation
+
+The transformation function seen above which allows to reduce a range of datapoints of a MTS on a timeframe could also be used to set a delay for alerting if you combine the right function with the right conditional comparator:
+
+- `min` function with `>` will ensure all datapoints on the timeframe must be lower the threshold to raise alert
+- `max` function with `<` will ensure all datapoints on the timeframe must be higher the threshold to raise alert
+
+So it basically does the same even if it will change the chart/detector because transformation is applied on data.
 
 ## Aggregation
 
