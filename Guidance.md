@@ -84,7 +84,7 @@ However, this default convention could not fit your requirements and you can ove
 the [filtering_custom](Variables#filtering_custom) variable and specify your own filtering policy
 (or nothing) [based on signalflow capabilities](https://dev.splunk.com/observability/docs/signalflow/functions/filter_function/).
 It is also possible to keep the default filtering policy appending your own filters
-to it separated by the `and` logical operator by setting the [filtering_custom](Variables#filtering_append)
+to it separated by the `and` logical operator by setting the [filtering_append](Variables#filtering_append)
 to `true` which will enable the append mode.
 
 Behind the hood, each module use the [internal filtering module](https://github.com/claranet/terraform-signalfx-detectors/tree/master/modules/internal_filtering). More information in the [Templating filtering](Templating#Filtering) section.
